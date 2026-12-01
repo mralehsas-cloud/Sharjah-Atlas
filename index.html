@@ -1,0 +1,72 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050d18">
+<title>أطلس الشارقة الذكي</title><link rel="stylesheet" href="app.css"></head><body>
+<div id="app">
+  <header class="hero" id="hero">
+    <div class="hero-top"><span class="ver">v1.4 · SHARJAH R19</span><button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hero-body"><div class="logo" aria-hidden="true"><i></i></div><div><h1>أطلس الشارقة الذكي</h1><p>196 دولة وعاصمة</p></div></div>
+    <span class="badge">SMART ATLAS</span>
+    <svg class="hills" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C50 4 80 34 130 22S210 4 260 24 350 8 400 20V40z"/></svg>
+  </header>
+  <header class="bar" id="bar" hidden><button class="back" data-go="home" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="barTitle"></h2><button class="iconbtn" id="menuBtn2" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+
+  <main>
+    <div class="notice" id="notice" hidden><span></span><button data-newmoon></button></div>
+    <section data-page="home" hidden><div class="tiles" id="tiles"></div></section>
+
+    <section data-page="map" hidden>
+      <div id="mapControls"></div>
+      <div class="card flush"><div class="mapwrap" id="mapwrap"><div class="mapmsg">اضغط «احسب الخريطة»</div><canvas id="map" width="1872" height="832" aria-label="خريطة الرؤية"></canvas><div class="zoom"><button data-zoom="1.6" aria-label="تكبير">+</button><button data-zoom="0.625" aria-label="تصغير">−</button><button data-zoom="0" aria-label="ملء">⤢</button></div></div>
+      <div class="legend" id="legend"></div></div>
+      <div class="chips"><button data-go="point">تحليل الموقع</button><button data-go="globe">3D</button><button id="png2">حفظ PNG</button></div>
+    </section>
+
+    <section data-page="globe" hidden>
+      <div id="globeControls"></div>
+      <div class="card space"><div class="mapmsg">اضغط «احسب الخريطة»</div><canvas id="globe" width="640" height="640" aria-label="كرة أرضية، اسحب للتدوير"></canvas><div class="zoom"><button data-gzoom="1.25" aria-label="تكبير">+</button><button data-gzoom="0.8" aria-label="تصغير">−</button><button id="spin" aria-pressed="false" aria-label="دوران">⟳</button></div></div>
+      <div class="legend" id="legend3"></div>
+      <div class="chips"><button data-go="map">2D</button><button data-go="point">تحليل الموقع</button><button id="png3">حفظ PNG</button></div>
+    </section>
+
+    <section data-page="point" hidden><div id="pointControls"></div><div id="pointOut"></div></section>
+
+    <section data-page="countries" hidden>
+      <div class="card"><div class="row2"><input id="search" type="search" placeholder="ابحث عن دولة أو عاصمة" aria-label="بحث"><label class="field datef"><span>التاريخ</span><b></b><input class="date" type="date" min="2008-02-01" max="2050-11-30" aria-label="التاريخ"></label></div>
+      <div class="seg wrap" id="classFilter"></div></div>
+      <div class="list" id="countryList"></div>
+    </section>
+
+    <section data-page="report" hidden>
+      <div class="actions"><button data-act="pdf"><b>PDF</b><span>A4</span></button><button data-act="html"><b>HTML</b><span>ملف</span></button><button data-act="png2"><b>2D</b><span>PNG</span></button><button data-act="png3"><b>3D</b><span>PNG</span></button></div>
+      <article id="sheet"></article>
+    </section>
+
+    <section data-page="compare" hidden>
+      <div id="compareControls"></div><div class="card"><label class="field datef"><span>الليلة الثانية</span><b></b><input id="date2" type="date" min="2008-02-01" max="2050-11-30" aria-label="الليلة الثانية"></label></div><div id="compareOut"></div>
+    </section>
+
+    <section data-page="sunline" hidden><div id="sunControls"></div><div id="sunOut"></div></section>
+
+    <section data-page="lab" hidden>
+      <div class="card"><label class="slider"><span>قوس الرؤية ARCV <b id="labAv"></b></span><input id="labA" type="range" min="0" max="20" step="0.1" value="8"></label>
+      <label class="slider"><span>عرض الهلال W <b id="labWv"></b></span><input id="labW" type="range" min="0.05" max="1.5" step="0.005" value="0.35"></label></div>
+      <div id="labOut"></div>
+    </section>
+
+    <section data-page="about" hidden>
+      <div class="card about"><div class="logo big"><i></i></div><h3>أطلس الشارقة الذكي</h3><p>إعداد وتطوير: <b>الفيزيائي عمر الباز</b></p></div>
+      <div class="list">
+        <div class="item"><div><b>معيار الشارقة المصحح (R19)</b><small>إعادة صياغة بحثية لمعيار الشارقة (الأصلي: M. Talafha): قوس الرؤية وعرض الهلال عند أفضل وقت</small></div></div>
+        <div class="item"><div><b>JPL DE440</b><small>2008–2050 · يعمل دون إنترنت · إصدار 1.4 بحثي</small></div></div>
+      </div>
+      <p class="note">الخريطة: تاريخ شمسي متوسط؛ العواصم: تاريخ مدني. الغروب الهندسي أساس R19؛ الظاهري التقريبي للعرض فقط. المناطق فوق ±80° غير محسوبة على الخريطة. التصنيف عند أفضل وقت. تطبيق بحثي مستقل، لا يمثل جامعة الشارقة أو أي جهة رسمية، ولم يثبت رصدياً أنه أدق من غيره. لا تُعلن به أوائل الأشهر.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div class="scrim" id="menu" hidden><div class="modal" role="dialog" aria-label="التنقل"><div class="modal-head"><h3>التنقل</h3><button class="iconbtn" data-close aria-label="إغلاق">✕</button></div><div class="menugrid" id="menugrid"></div></div></div>
+<div class="scrim bottom" id="peek" hidden><div class="modal sheetm" role="dialog"><div class="grab"></div><div id="peekBody"></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="ephem-data.js"></script><script src="support-data.js"></script><script src="map-data.js"></script><script src="globe-data.js"></script><script src="countries.js"></script><script src="sharjah-engine.js"></script><script src="app.js"></script>
+</body></html>
