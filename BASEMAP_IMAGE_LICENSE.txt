@@ -1,0 +1,35 @@
+Copyright (c) 2011 Jeffrey Whitaker
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+----------------------------------------------------------------------
+HD layers in app/src/main/assets/hd (v1.8)
+
+earth_8k.jpg, map2d_sat.jpg
+  NASA Earth Observatory, Blue Marble: Next Generation with Topography and Bathymetry, July 2004
+  (Reto Stöckli, NASA Goddard Space Flight Center; bathymetry shading from the GEBCO Digital Atlas).
+  Source file world.topo.bathy.200407.3x21600x10800.jpg, supplied here at 8000 x 4000 and cropped/resampled.
+  NASA imagery is not protected by copyright unless noted; credit NASA Earth Observatory.
+
+relief_8k.jpg, map2d_relief.jpg
+  Shaded relief computed for this app (hillshade, sun azimuth 315°, altitude 45°, vertical exaggeration 12,
+  hypsometric tint) from NASA Earth Observatory "Topography" (gebco_08_rev_elev_21600x10800.jpg, data scaled
+  0–6400 m, produced from the General Bathymetric Chart of the Oceans), supplied at 8000 x 4000; ice and water
+  masks from the Blue Marble image above. Visual only: no elevation enters any computation.
