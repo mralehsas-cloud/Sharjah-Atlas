@@ -318,10 +318,201 @@ input[type=range]{width:100%;accent-color:#ffc552;height:30px;direction:ltr}
 /* short phones: keep the title clear of the Earth's limb */
 @media (orientation:portrait) and (max-height:660px){.sn-stage{width:min(94vw,46vh)}.sn-earth{top:calc(100% - 8vh)}.sn-text{margin-top:-1vh}}
 @media print{.sn{display:none!important}}
-</style><style id="reportStyles">#sheet{box-sizing:border-box;background:#fff;color:#15273c;border:1px solid #d9a046;border-radius:0;padding:12px;font:12px/1.45 Arial,sans-serif}#sheet *{box-sizing:border-box}#sheet .rhead{display:grid;grid-template-columns:1fr 2.4fr 1fr;align-items:center;gap:8px;text-align:center;border:1px solid #d9a046;padding:10px;margin-bottom:9px;color:#886421}#sheet .rhead h3{font-size:20px;color:#25374d;margin:0}#sheet .rhead p{font-size:12px;margin:3px 0}#sheet .rhead small{display:block;font-size:10px;color:#5d6b79}#sheet .rthree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:8px}#sheet .rmain{display:grid;grid-template-columns:1.75fr 1fr;gap:7px;margin-bottom:8px}#sheet .rbox{display:block;border:1px solid #d9a046;border-radius:7px;padding:7px;min-width:0;margin:0 0 8px;animation:none}#sheet .rthree .rbox,#sheet .rmain .rbox{margin:0}#sheet h4{font-size:12px;text-align:center;color:#526172;margin:0 0 6px;font-weight:bold}#sheet table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.35}#sheet th,#sheet td{border:0;border-bottom:1px solid #e8dfce;padding:3px 2px;text-align:right;overflow-wrap:anywhere;color:#15273c}#sheet th{font-size:10px;font-weight:bold;width:43%}#sheet td{font-weight:normal;text-align:left}#sheet img{width:100%;display:block;border:1px solid #dfc99e;border-radius:5px;margin:3px 0}#sheet .rmapnote{font-size:10px;color:#886421;text-align:center;margin:5px 0}#sheet .rverdict{border:1px solid;border-radius:6px;padding:5px;margin-top:5px;text-align:center}#sheet .rcaution{color:#996000;font-weight:bold;margin-top:4px}#sheet footer{border:1px solid #d9a046;text-align:center;padding:6px;margin:0;color:#886421;font-size:10px}#sheet .repbtn{background:#173653;color:#fff;border:0;padding:9px;border-radius:6px;cursor:pointer}@media screen and (max-width:620px){#sheet .rhead{grid-template-columns:1fr}#sheet .rthree{grid-template-columns:1fr}#sheet .rmain{grid-template-columns:1fr}#sheet table,#sheet th{font-size:12px}}@page{size:A4;margin:8mm}@media print{body{margin:0;background:white}#sheet{padding:8px;font-size:10px;break-inside:avoid}#sheet .rhead h3{font-size:17px}#sheet .rhead{padding:6px}#sheet .rbox{padding:5px}#sheet table,#sheet th{font-size:9px}#sheet th,#sheet td{padding:2px}#sheet h4{font-size:10px}#reportControls,#sheet .repbtn{display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}@media print{#sheet{font-size:13px}#sheet table,#sheet th{font-size:12px;line-height:1.3}#sheet th,#sheet td{padding:2px 3px}#sheet h4{font-size:12.5px;margin-bottom:4px}#sheet .rhead h3{font-size:21px}#sheet .rhead p{font-size:13px}#sheet .rhead small,#sheet .rmapnote,#sheet footer{font-size:11px}#sheet p{font-size:12.5px}}</style></head><body data-inline-preview="1"><style>#iqIntro{position:fixed;inset:0;z-index:2147483647;background:#080f19;display:flex;align-items:center;justify-content:center}#iqIntro video{width:100%;height:100%;object-fit:contain}#iqSkip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:24px;padding:12px 16px;border-radius:6px;background:#444b56;color:white;font:inherit;cursor:pointer;z-index:1}#iqSkip:focus-visible{outline:2px solid #ffe7a6}</style><script data-src="iq200-web-intro.js">(()=>{const q=new URLSearchParams(location.search);if(q.get('splash')==='0')return;let seen=false;try{seen=sessionStorage.getItem('iq200Intro190')==='1'}catch(e){}if(seen&&q.get('splash')!=='1')return;const root=document.createElement('div');root.id='iqIntro';root.setAttribute('role','dialog');root.setAttribute('aria-label','المقدمة الافتتاحية');root.innerHTML='<video id="iqVideo" muted playsinline autoplay preload="auto" src="iq200_intro.mp4" poster="iq200_poster.png"></video><button id="iqSkip" type="button">تجاوز المقدمة</button>';document.body.append(root);const v=root.querySelector('video');v.muted=true;let closed=false;let timer;function close(){if(closed)return;closed=true;clearTimeout(timer);v.pause();root.remove();document.removeEventListener('keydown',key);try{sessionStorage.setItem('iq200Intro190','1')}catch(e){}}function key(e){if(e.key==='Escape')close()}root.querySelector('button').addEventListener('click',close);v.addEventListener('ended',close);v.addEventListener('error',close);document.addEventListener('keydown',key);timer=setTimeout(close,9000);v.play().catch(()=>{});})();</script>
+</style><style id="reportStyles">#sheet{box-sizing:border-box;background:#fff;color:#15273c;border:1px solid #d9a046;border-radius:0;padding:12px;font:12px/1.45 Arial,sans-serif}#sheet *{box-sizing:border-box}#sheet .rhead{display:grid;grid-template-columns:1fr 2.4fr 1fr;align-items:center;gap:8px;text-align:center;border:1px solid #d9a046;padding:10px;margin-bottom:9px;color:#886421}#sheet .rhead h3{font-size:20px;color:#25374d;margin:0}#sheet .rhead p{font-size:12px;margin:3px 0}#sheet .rhead small{display:block;font-size:10px;color:#5d6b79}#sheet .rthree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:8px}#sheet .rmain{display:grid;grid-template-columns:1.75fr 1fr;gap:7px;margin-bottom:8px}#sheet .rbox{display:block;border:1px solid #d9a046;border-radius:7px;padding:7px;min-width:0;margin:0 0 8px;animation:none}#sheet .rthree .rbox,#sheet .rmain .rbox{margin:0}#sheet h4{font-size:12px;text-align:center;color:#526172;margin:0 0 6px;font-weight:bold}#sheet table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.35}#sheet th,#sheet td{border:0;border-bottom:1px solid #e8dfce;padding:3px 2px;text-align:right;overflow-wrap:anywhere;color:#15273c}#sheet th{font-size:10px;font-weight:bold;width:43%}#sheet td{font-weight:normal;text-align:left}#sheet img{width:100%;display:block;border:1px solid #dfc99e;border-radius:5px;margin:3px 0}#sheet .rmapnote{font-size:10px;color:#886421;text-align:center;margin:5px 0}#sheet .rverdict{border:1px solid;border-radius:6px;padding:5px;margin-top:5px;text-align:center}#sheet .rcaution{color:#996000;font-weight:bold;margin-top:4px}#sheet footer{border:1px solid #d9a046;text-align:center;padding:6px;margin:0;color:#886421;font-size:10px}#sheet .repbtn{background:#173653;color:#fff;border:0;padding:9px;border-radius:6px;cursor:pointer}@media screen and (max-width:620px){#sheet .rhead{grid-template-columns:1fr}#sheet .rthree{grid-template-columns:1fr}#sheet .rmain{grid-template-columns:1fr}#sheet table,#sheet th{font-size:12px}}@page{size:A4;margin:8mm}@media print{body{margin:0;background:white}#sheet{padding:8px;font-size:10px;break-inside:avoid}#sheet .rhead h3{font-size:17px}#sheet .rhead{padding:6px}#sheet .rbox{padding:5px}#sheet table,#sheet th{font-size:9px}#sheet th,#sheet td{padding:2px}#sheet h4{font-size:10px}#reportControls,#sheet .repbtn{display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}@media print{#sheet{font-size:13px}#sheet table,#sheet th{font-size:12px;line-height:1.3}#sheet th,#sheet td{padding:2px 3px}#sheet h4{font-size:12.5px;margin-bottom:4px}#sheet .rhead h3{font-size:21px}#sheet .rhead p{font-size:13px}#sheet .rhead small,#sheet .rmapnote,#sheet footer{font-size:11px}#sheet p{font-size:12.5px}}</style></head><body data-inline-preview="1"><script data-src="splash.js">
+'use strict';
+/* Opening screen: a space university on an orbital platform, the Saker falcon (طير الحر) and the crescent.
+   Decorative only, original artwork; no official emblem or logo. It follows the real loading of the data
+   scripts, waits for app.js, then fades out. A tap skips it. Automated tests (navigator.webdriver) and
+   ?splash=0 skip it; ?splash=1 forces it; ?splash=hold keeps it on screen (for screenshots).
+   In the Android app (window.AndroidBridge) the native IQ200 video intro plays instead, so this one stays off;
+   it remains the opening of the single-file HTML. */
+(() => {
+  const q = new URLSearchParams(location.search).get('splash');
+  if (q === '0' || window.AndroidBridge || (navigator.webdriver && q !== '1' && q !== 'hold')) return;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false; try { seen = localStorage.getItem('sa_splash') === '1'; } catch (e) {}
+
+  const wing = 'M0,0 C-4,-14 -8,-30 -2,-42 C4,-55 18,-71 38,-85 L30,-74 L35,-73 L25,-63 L30,-62 L20,-53 L25,-52 L15,-44 C21,-30 23,-14 17,2 Z';
+  const feathers = 'M3,-40 C10,-50 18,-62 31,-77 M6,-30 C13,-40 19,-52 26,-66 M9,-18 C14,-28 18,-38 21,-54 M2,-14 C7,-12 12,-12 17,-10';
+  const arch = (cx, w, top, spring, bottom) => `M${cx - w / 2},${bottom}V${spring}C${cx - w / 2},${spring - 6} ${cx - 2},${top + 3} ${cx},${top}C${cx + 2},${top + 3} ${cx + w / 2},${spring - 6} ${cx + w / 2},${spring}V${bottom}Z`;
+  const arches = [110, 130, 150, 210, 230, 250].map(x => `<path d="${arch(x, 13, 267, 277, 296)}"/>`).join('');
+  const drumWin = [154, 167, 180, 193, 206].map(x => `<path d="${arch(x, 7, 227, 233, 248)}"/>`).join('');
+  const panels = x0 => [0, 17, 34].map(d => `<rect x="${x0 + d}" y="286" width="15" height="24" rx="1.5"/>`).join('');
+
+  const root = document.createElement('div');
+  root.id = 'snSplash'; root.className = 'sn' + (seen ? ' sn-quick' : '');
+  root.setAttribute('role', 'img'); root.setAttribute('aria-label', 'أطلس الشارقة الذكي');
+  root.innerHTML = `
+<svg class="sn-sky" aria-hidden="true"></svg>
+<div class="sn-earth" aria-hidden="true"><i></i></div>
+<i class="sn-meteor" aria-hidden="true"></i><i class="sn-meteor sn-m2" aria-hidden="true"></i>
+<div class="sn-stage" aria-hidden="true">
+<svg class="sn-scene" viewBox="0 0 360 420">
+<defs>
+  <radialGradient id="snMoonGlow"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".5"/><stop offset=".45" stop-color="#f3c459" stop-opacity=".16"/><stop offset="1" stop-color="#f3c459" stop-opacity="0"/></radialGradient>
+  <linearGradient id="snMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#f0b947"/></linearGradient>
+  <mask id="snCres"><circle cx="284" cy="74" r="30" fill="#fff"/><circle cx="277" cy="68" r="29" fill="#000"/></mask>
+  <linearGradient id="snGold" x1="0" x2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".45" stop-color="#f0bd52"/><stop offset="1" stop-color="#8f5c17"/></linearGradient>
+  <linearGradient id="snStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe4c8"/><stop offset="1" stop-color="#9a8661"/></linearGradient>
+  <linearGradient id="snLit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#f0a234"/></linearGradient>
+  <linearGradient id="snMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4f7c"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+  <linearGradient id="snDeck" x1="0" x2="1"><stop offset="0" stop-color="#0e2240"/><stop offset=".5" stop-color="#1d3d66"/><stop offset="1" stop-color="#0c1d36"/></linearGradient>
+  <linearGradient id="snPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f95e6"/><stop offset="1" stop-color="#0d2a59"/></linearGradient>
+  <linearGradient id="snBeam" gradientUnits="userSpaceOnUse" x1="214" y1="165" x2="270" y2="92"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="snRingG" x1="0" x2="1"><stop offset="0" stop-color="#35a8ff" stop-opacity="0"/><stop offset=".5" stop-color="#8fd6ff"/><stop offset="1" stop-color="#35a8ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="snWing" x1="0" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#f7d98a"/><stop offset=".4" stop-color="#d0923a"/><stop offset=".78" stop-color="#7d4b16"/><stop offset="1" stop-color="#3b230a"/></linearGradient>
+  <linearGradient id="snWingFar" x1="0" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#b98436"/><stop offset=".6" stop-color="#6b3f12"/><stop offset="1" stop-color="#2c1a07"/></linearGradient>
+  <linearGradient id="snBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a22"/><stop offset=".42" stop-color="#d7a352"/><stop offset=".62" stop-color="#f8e3b4"/><stop offset="1" stop-color="#fff5dc"/></linearGradient>
+  <filter id="snGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<g class="sn-moon">
+  <circle cx="284" cy="74" r="66" fill="url(#snMoonGlow)"/>
+  <circle cx="284" cy="74" r="30" fill="#1a2b47" opacity=".5"/>
+  <circle cx="284" cy="74" r="30" fill="url(#snMoon)" mask="url(#snCres)"/>
+  <path class="sn-spark" d="M238,40l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" fill="#fff3c4"/>
+  <path class="sn-spark sn-s2" d="M322,122l1.5,3.6 3.6,1.4 -3.6,1.4 -1.5,3.6 -1.5,-3.6 -3.6,-1.4 3.6,-1.4z" fill="#cfe9ff"/>
+</g>
+
+<g class="sn-station">
+  <path d="M14,282 A170 30 -6 0 1 346,247" fill="none" stroke="#35a8ff" stroke-opacity=".28" stroke-width="1.4"/>
+  <line class="sn-beam" x1="214" y1="165" x2="270" y2="92" stroke="url(#snBeam)" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#8fb3d9" stroke-width="1.6"><line x1="10" y1="298" x2="70" y2="298"/><line x1="290" y1="298" x2="350" y2="298"/></g>
+  <g class="sn-panels" fill="url(#snPanel)" stroke="#9cc9ff" stroke-opacity=".55" stroke-width=".7">${panels(13)}${panels(296)}</g>
+  <g stroke="#9cc9ff" stroke-opacity=".3" stroke-width=".6">${[13, 30, 47, 296, 313, 330].map(x => `<line x1="${x + 7.5}" y1="286" x2="${x + 7.5}" y2="310"/><line x1="${x}" y1="298" x2="${x + 15}" y2="298"/>`).join('')}</g>
+  <path d="M68,300 C92,354 268,354 292,300 Z" fill="url(#snMetal)"/>
+  <g class="sn-thrust" fill="#8fd6ff" filter="url(#snGlow)"><circle cx="150" cy="337" r="2.6"/><circle cx="180" cy="342" r="3"/><circle cx="210" cy="337" r="2.6"/></g>
+  <ellipse cx="180" cy="300" rx="112" ry="16" fill="url(#snDeck)" stroke="#f3c459" stroke-opacity=".6" stroke-width="1.2"/>
+  <ellipse class="sn-deck" cx="180" cy="301" rx="100" ry="12" fill="none" stroke="#8fd6ff" stroke-width="1.3" stroke-dasharray="1.5 6" stroke-linecap="round" opacity=".8"/>
+
+  <g transform="translate(84,262)">
+    <path d="M-2,38 L2,38 L1,6 L-1,6 Z M-6,38 L0,6 L6,38" fill="none" stroke="#9fb7d1" stroke-width="1.2"/>
+    <g transform="translate(0,-2) rotate(-32)"><path d="M-17,0 Q0,15 17,0 Z" fill="#dce8f5" stroke="#8fa9c6" stroke-width=".8"/><line x1="0" y1="7" x2="0" y2="-9" stroke="#dce8f5" stroke-width="1.2"/><circle class="sn-blink" cx="0" cy="-10" r="1.8" fill="#ffcf4d" filter="url(#snGlow)"/></g>
+  </g>
+  <g transform="translate(278,0)" fill="none" stroke="#9fb7d1" stroke-width="1.1">
+    <path d="M-7,300 L-1.5,206 M7,300 L1.5,206 M-6,282 L5.6,264 M5.6,282 L-5,264 M-5,264 L4.2,246 M4.6,264 L-4,246 M-4,246 L3.2,228 M3.6,246 L-3,228 M-3,228 L2.2,212 M2.4,228 L-2,212"/>
+    <line x1="-14" y1="236" x2="14" y2="236"/><line x1="-10" y1="218" x2="10" y2="218"/>
+    <line x1="0" y1="206" x2="0" y2="190" stroke="#dce8f5"/>
+    <g transform="translate(-9,254) rotate(28)"><path d="M-10,0 Q0,9 10,0 Z" fill="#dce8f5" stroke="#8fa9c6" stroke-width=".7"/></g>
+    <circle class="sn-blink sn-b2" cx="0" cy="189" r="2" fill="#ff5a6a" stroke="none" filter="url(#snGlow)"/>
+  </g>
+
+  <rect x="96" y="262" width="168" height="38" fill="url(#snStone)"/>
+  <rect x="96" y="262" width="168" height="38" fill="#0a1a30" opacity=".18"/>
+  <rect x="92" y="257" width="176" height="5" rx="1" fill="url(#snGold)"/>
+  <g class="sn-win" fill="url(#snLit)" stroke="#8a6a35" stroke-width=".8">${arches}<path d="${arch(180, 22, 264, 279, 300)}"/></g>
+  <path d="M103,257 C103,246 110,239 118,232 C126,239 133,246 133,257 Z" fill="url(#snGold)"/>
+  <path d="M227,257 C227,246 234,239 242,232 C250,239 257,246 257,257 Z" fill="url(#snGold)"/>
+  <g fill="#fff0c0"><circle cx="118" cy="230" r="1.8"/><circle cx="242" cy="230" r="1.8"/></g>
+
+  <rect x="142" y="218" width="76" height="40" fill="url(#snStone)"/>
+  <rect x="138" y="213" width="84" height="5" rx="1" fill="url(#snGold)"/>
+  <g class="sn-win sn-w2" fill="url(#snLit)" stroke="#8a6a35" stroke-width=".6">${drumWin}</g>
+  <path d="M139,213 C139,180 157,160 180,156 C203,160 221,180 221,213 Z" fill="url(#snGold)"/>
+  <g fill="none" stroke="#8a5a17" stroke-opacity=".4" stroke-width=".8"><path d="M139.5,200 C160,197 200,197 220.5,200"/><path d="M143,184 C162,181 198,181 217,184"/><path d="M152,169 C166,166 194,166 208,169"/><path d="M180,156 C168,170 160,190 158,213"/><path d="M180,156 C176,174 172,194 171,213"/></g>
+  <path d="M147,204 C146,186 156,170 170,163" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M182,157 C197,163 207,182 209,213 L194,213 C193,190 188,172 179,160 Z" fill="#0b1a2e"/><path d="M182,157 C197,163 207,182 209,213" fill="none" stroke="#fff6d8" stroke-opacity=".5" stroke-width=".8"/>
+  <g transform="translate(199,188) rotate(-52)"><rect x="-3" y="-4" width="27" height="8" rx="2" fill="#dce8f5"/><rect x="21" y="-5.2" width="6" height="10.4" rx="1.5" fill="#9fb7d1"/><circle cx="2" cy="0" r="3.2" fill="#f3c459"/></g>
+  <line x1="172" y1="157" x2="172" y2="138" stroke="#ffe7a6" stroke-width="1.2"/>
+  <circle class="sn-blink sn-b3" cx="172" cy="137" r="2.1" fill="#7fe0ff" filter="url(#snGlow)"/>
+
+  <path d="M14,282 A170 30 -6 0 0 346,247" fill="none" stroke="url(#snRingG)" stroke-width="1.8"/>
+  <path class="sn-pulse" d="M14,282 A170 30 -6 0 0 346,247" fill="none" stroke="#c9ecff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 420" filter="url(#snGlow)"/>
+</g>
+
+<g class="sn-fpath"><g class="sn-fbob"><g class="sn-falcon">
+  <g transform="translate(-8,-9)"><path class="sn-wf" d="${wing}" fill="url(#snWingFar)"/></g>
+  <path d="M26,-5 L64,-10 C70,-7 71,3 66,7 L26,6 Z" fill="#83531c"/>
+  <path d="M36,-6 L40,6 M45,-7.2 L49,6.4 M54,-8.4 L57.6,6.8 M62,-9.4 L64.6,6.9" stroke="#3b230a" stroke-width="1.8" opacity=".5"/>
+  <path d="M-50,-9 C-46,-16 -36,-17.5 -29,-14.5 C-16,-12 6,-9.5 30,-4.5 C35,-2 35,4 30,6.5 C14,11.5 -6,14 -22,10.5 C-34,8 -44,3.5 -48,-2 C-49.5,-4.5 -50,-7 -50,-9 Z" fill="url(#snBody)"/>
+  <path d="M-30,-14.4 C-16,-12 6,-9.6 30,-4.6 C20,-2.4 2,-3 -14,-5.6 C-22,-7 -28,-9.6 -30,-14.4 Z" fill="#7a4a17" opacity=".55"/>
+  <g fill="#7a4a17" opacity=".5"><path d="M-30,2 q1.6,3 0,5 q-1.6,-2 0,-5z"/><path d="M-20,3.5 q1.6,3 0,5 q-1.6,-2 0,-5z"/><path d="M-10,4.5 q1.6,3 0,5 q-1.6,-2 0,-5z"/><path d="M0,4.5 q1.6,3 0,4.8 q-1.6,-2 0,-4.8z"/><path d="M10,4 q1.5,2.6 0,4.2 q-1.5,-1.8 0,-4.2z"/><path d="M-25,-1 q1.3,2.4 0,4 q-1.3,-1.6 0,-4z"/><path d="M-15,0 q1.3,2.4 0,4 q-1.3,-1.6 0,-4z"/></g>
+  <path d="M22,8 q3,3.2 7.5,2.2 M24,8.6 q2.6,3.6 6.4,4" fill="none" stroke="#f2c230" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M-50,-9 C-46,-16 -36,-17.5 -29,-14.5 C-31.5,-11.6 -35,-10.6 -39,-11 C-43,-11.4 -46.5,-10.6 -50,-8.6 Z" fill="#4d2f0f"/>
+  <path d="M-47.5,-11.6 C-43.5,-13 -38.5,-13 -33.5,-11.6" fill="none" stroke="#fff1d0" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+  <path d="M-44.6,-6.2 C-45.6,-2.4 -44.6,1.2 -42,3.8 C-45,3 -47.2,-0.6 -47.2,-4.6 Z" fill="#4d2f0f" opacity=".9"/>
+  <circle cx="-43.4" cy="-8.4" r="2.8" fill="#140d05" stroke="#ffd23f" stroke-width="1.1"/>
+  <circle cx="-44.2" cy="-9.2" r=".85" fill="#fff"/>
+  <path d="M-50,-9.2 C-54.2,-10.4 -57.8,-8.2 -58.3,-4.2 C-58.4,-2.6 -57.6,-1.2 -56.8,-.4 C-56.8,-2.2 -55.8,-3.4 -54.3,-3.7 L-50,-4.6 Z" fill="#2b323d"/>
+  <path d="M-54.3,-3.7 L-50,-3.4" stroke="#1b2028" stroke-width=".8"/>
+  <path d="M-50.6,-9.6 C-51.6,-8 -51.7,-6.1 -50.7,-4.6" fill="none" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"/>
+  <g transform="translate(-14,-11)"><path class="sn-wn" d="${wing}" fill="url(#snWing)" stroke="#5a3510" stroke-width=".6"/><path class="sn-wn" d="${feathers}" fill="none" stroke="#5a3510" stroke-width=".7" opacity=".6"/><g class="sn-wn" fill="#fff0c8" opacity=".55"><circle cx="5" cy="-12" r="1.1"/><circle cx="9" cy="-20" r="1"/><circle cx="3" cy="-24" r="1"/><circle cx="11" cy="-30" r=".9"/><circle cx="6" cy="-34" r=".9"/></g></g>
+</g></g></g>
+</svg>
+</div>
+<div class="sn-text">
+  <div class="sn-over">SHARJAH · SMART ATLAS</div>
+  <h1 class="sn-title">أطلس الشارقة الذكي</h1>
+  <p class="sn-sub">رصد الأهلة · معيار الشارقة R19 · <span dir="ltr">DE440 + Meeus</span></p>
+  <div class="sn-bar"><i></i></div>
+  <p class="sn-status" aria-live="polite">تحميل تقويم الأفلاك…</p>
+  <p class="sn-credit">إعداد وتطوير: الفيزيائي عمر الباز</p>
+</div>
+<div class="sn-skip">المس للدخول</div>`;
+  document.body.appendChild(root);
+  document.documentElement.classList.add('sn-lock');
+
+  /* star field, sized to the screen once */
+  const sky = root.querySelector('.sn-sky'), sw = innerWidth || 400, sh = innerHeight || 800;
+  sky.setAttribute('viewBox', `0 0 ${sw} ${sh}`);
+  let stars = ''; const n = Math.round(Math.min(220, sw * sh / 2600));
+  for (let i = 0; i < n; i++) {
+    const r = Math.random() ** 3 * 1.4 + .35, tw = Math.random() < .3;
+    stars += `<circle cx="${(Math.random() * sw).toFixed(1)}" cy="${(Math.random() * sh).toFixed(1)}" r="${r.toFixed(2)}" fill="${Math.random() < .15 ? '#ffe7a6' : Math.random() < .2 ? '#bfe3ff' : '#fff'}" opacity="${(.35 + Math.random() * .6).toFixed(2)}"${tw ? ` class="sn-tw" style="animation-delay:${(-Math.random() * 3).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 2.4).toFixed(2)}s"` : ''}/>`;
+  }
+  sky.innerHTML = stars;
+
+  /* loading progress: the data scripts define these globals in order (sizes as weights) */
+  const parts = [
+    [() => typeof SN_EPHEM !== 'undefined', .34, 'تهيئة بيانات الأرض والخرائط…'],
+    [() => typeof SN_SUPPORT !== 'undefined', .004, 'تهيئة بيانات الأرض والخرائط…'],
+    [() => typeof SN_MAP !== 'undefined', .115, 'تحميل الكرة الأرضية…'],
+    [() => typeof SN_GLOBE !== 'undefined', .52, 'تهيئة معيار الشارقة R19…'],
+    [() => typeof SN_CAPITALS !== 'undefined', .003, 'تهيئة معيار الشارقة R19…'],
+    [() => typeof SharjahEngine !== 'undefined', .004, 'تهيئة الواجهة…'],
+    [() => typeof window.appBack === 'function', .014, 'جاهز']
+  ];
+  const bar = root.querySelector('.sn-bar i'), status = root.querySelector('.sn-status');
+  const t0 = performance.now(), hold = q === 'hold';
+  const SHOW = reduce ? 700 : seen ? 1700 : 3400;   // time from the start of the falcon's flight
+  let playAt = 0, ready = false, docLoaded = false, skip = false, closing = false, shownP = 0;
+  addEventListener('load', () => { docLoaded = true; }, { once: true });
+  addEventListener('error', () => { docLoaded = true; });   // a failed script must not leave the splash up
+
+  function play() { if (playAt) return; playAt = performance.now(); root.classList.add('sn-play'); }
+  function close() {
+    if (closing || hold) return; closing = true;
+    try { localStorage.setItem('sa_splash', '1'); } catch (e) {}
+    const done = () => {
+      root.remove(); document.documentElement.classList.remove('sn-lock');
+      document.body.classList.add('sn-reveal'); setTimeout(() => document.body.classList.remove('sn-reveal'), 900);
+    };
+    if (reduce) return done();
+    root.classList.add('sn-out'); setTimeout(done, 760);
+  }
+  function tick() {
+    if (closing) return;
+    const now = performance.now();
+    let p = 0, label = parts[0][2];
+    for (const [ok, w, l] of parts) { if (!ok()) break; p += w; label = l; }
+    if (p > shownP) { shownP = p; bar.style.transform = `scaleX(${Math.min(1, p).toFixed(3)})`; status.textContent = label; }
+    if (!ready && (parts[parts.length - 1][0]() || docLoaded)) {
+      ready = true; bar.style.transform = 'scaleX(1)'; status.textContent = 'جاهز'; root.classList.add('sn-ready'); play();
+    }
+    if (!playAt && now - t0 > 1400) play();          // slow device: start the scene while loading continues
+    if (ready && playAt && (skip || now - playAt >= SHOW)) return close();
+    setTimeout(tick, 60);
+  }
+  root.addEventListener('click', () => { skip = true; if (ready) close(); });
+  setTimeout(() => { ready = true; skip = true; close(); }, 15000);   // never block the app
+  if (reduce) play();
+  tick();
+})();
+
+</script>
 <div id="app">
   <header class="hero" id="hero">
-    <div class="hero-top"><span class="ver">v1.9 · SHARJAH R19 HD</span><button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hero-top"><span class="ver">v1.9.1 · SHARJAH R19 HD</span><button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <div class="hero-body"><div class="logo" aria-hidden="true"><i></i></div><div><h1>أطلس الشارقة الذكي</h1><p>196 دولة وعاصمة</p></div></div>
     <span class="badge">SMART ATLAS</span>
     <svg class="hills" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C50 4 80 34 130 22S210 4 260 24 350 8 400 20V40z"/></svg>
@@ -1042,6 +1233,16 @@ const LABEL = { A: 'يُرى بالعين المجردة بسهولة', B: 'يُ
 const SHORT = { A: 'بالعين بسهولة', B: 'بالعين غالباً', C: 'منظار أو تلسكوب', D: 'تلسكوب بصعوبة', E: 'لا يُرى' };   // map legend
 const morningLabels = {A:'مؤشر: بالعين المجردة بسهولة',B:'مؤشر: بالعين المجردة غالباً',C:'مؤشر: بالمنظار أو التلسكوب',D:'مؤشر: بالتلسكوب بصعوبة',E:'مؤشر: لا يُرى'};
 const labelFor = z => z==='DAWN'?'القمر فوق الأفق عند الشمس −4° (هندسي)':z==='DAWN_LOW'?'فوق الأفق عند الشروق، تحته عند الشمس −4°':S.mode==='morning'?morningLabels[z]:LABEL[z];
+/* R19.1 wording: the verdict text reads both probabilities. Zone D needs only pAny 10–50%, so pEye inside D runs
+   from 0 to just under 50%. "Telescope only" stays for a small naked-eye chance; from EYE_NOTE_PCT (15%, compared on
+   the percentage shown in the ring) the text says the eye is possible. Display threshold only: zone letter, colour,
+   map, probabilities and R19 itself are unchanged. Morning labels are indices and keep their own wording. */
+const EYE_NOTE_PCT = 15;
+const LABEL_D_EYE = 'بالأداة غالباً، والعين ممكنة بصعوبة';
+const MEANS_D_EYE = 'احتمال الرؤية بأي وسيلة 10–50%، والعين المجردة 15% فأكثر: الأداة هي الأرجح، والعين ممكنة بسماء صافية جداً وراصد متمرس.';
+const eyeNoted = p => !!p && Number.isFinite(p.pEye) && Number((100 * p.pEye).toFixed(0)) >= EYE_NOTE_PCT;
+const labelR19 = (z, p) => z === 'D' && eyeNoted(p) ? LABEL_D_EYE : LABEL[z];
+const textFor = (z, p, mode = S.mode) => mode !== 'morning' && z === 'D' && eyeNoted(p) ? LABEL_D_EYE : mode === S.mode ? labelFor(z) : mode === 'morning' ? morningLabels[z] : LABEL[z];
 const NAME = 'الشارقة المصحح';
 /* zones listed from the lowest drawn zone upwards; margins(g)[i] >= 0 means "at least ZONES[i]" */
 const ZONES = ['D', 'C', 'B', 'A'];
@@ -1049,7 +1250,7 @@ const margins = g => E.margins(g.arcv, g.w);
 const STATUS = { INVALID_INPUT: 'مدخلات غير صالحة', OUT_OF_RANGE: 'خارج المدى الزمني', NO_CIVIL_DATE: 'تاريخ مدني غير موجود', NO_SUNSET: 'لا يوجد غروب', MOON_BELOW_AT_SUNSET: 'القمر يغرب قبل الشمس', NO_NEXT_SUNRISE: 'لا يوجد شروق تالٍ', NO_MOONSET_BEFORE_SUNRISE: 'القمر لا يغرب قبل الشروق', NONPOSITIVE_LAG: 'لا يوجد مكث', NO_SUNRISE:'لا يوجد شروق', MOON_BELOW_AT_SUNRISE:'القمر تحت الأفق عند الشروق', NO_PREVIOUS_SUNSET:'لا يوجد غروب سابق', NO_MOONRISE_AFTER_SUNSET:'لا شروق للقمر خلال الليل السابق', NO_DARK_INTERVAL:'لا توجد نافذة رصد مظلمة', NO_SUN_MINUS4:'لا عبور صاعد للشمس عند −4° في التاريخ المحدد' };
 const rgb = c => `rgb(${c})`;
 const shown = g => g.status === 'PASS' && !g.beforeConjunction && !g.afterConjunction && !g.notCrescent;
-const verdictOf = g => g.status !== 'PASS' ? { z: '—', c: COL.NONE, t: STATUS[g.status] || g.status } : (g.beforeConjunction || g.afterConjunction) ? { z: '—', c: COL.PRE, t: g.afterConjunction?'بعد الاقتران':'قبل الاقتران' } : g.notCrescent ? { z: '—', c: COL.OLD, t: S.mode==='morning'?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر' } : { z: g.zone, c: COL[g.zone], t: labelFor(g.zone) };
+const verdictOf = g => g.status !== 'PASS' ? { z: '—', c: COL.NONE, t: STATUS[g.status] || g.status } : (g.beforeConjunction || g.afterConjunction) ? { z: '—', c: COL.PRE, t: g.afterConjunction?'بعد الاقتران':'قبل الاقتران' } : g.notCrescent ? { z: '—', c: COL.OLD, t: S.mode==='morning'?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر' } : { z: g.zone, c: COL[g.zone], t: textFor(g.zone, g) };
 
 /* ---------- colour guide: what each colour means for the observer ---------- */
 const GI = {
@@ -1074,9 +1275,12 @@ const MEANS = {
   DAWN: 'هندسي فقط: مركز القمر فوق الأفق لحظة بلوغ الشمس −4°. لا يدل اللون على إمكان الرؤية.',
   DAWN_LOW: 'هندسي فقط: القمر فوق الأفق عند الشروق وتحته عند الشمس −4°.'
 };
+const meansFor = (g, mode = S.mode) => mode !== 'morning' && g.zone === 'D' && eyeNoted(g) ? MEANS_D_EYE : MEANS[g.zone];
+window.atlasVerdict = Object.freeze({ textFor, labelR19, meansFor, EYE_NOTE_PCT });   // read-only hook for tests/verdict_text_r191.js
+const GUIDE_D_EYE = ' إذا بلغ احتمال العين المجردة 15% فأكثر يظهر الحكم: «' + LABEL_D_EYE + '».';
 /* rows of the guide for the current mode: [colour, letter, icon, title, explanation] */
 function guideRows() {
-  const zones = (isDawn() ? ['DAWN', 'DAWN_LOW'] : ['A', 'B', 'C', 'D', 'E']).map(z => [COL[z], isDawn() ? '' : z, ZONE_ICON[z], labelFor(z), MEANS[z]]);
+  const zones = (isDawn() ? ['DAWN', 'DAWN_LOW'] : ['A', 'B', 'C', 'D', 'E']).map(z => [COL[z], isDawn() ? '' : z, ZONE_ICON[z], labelFor(z), z === 'D' && !isMorning() ? MEANS[z] + GUIDE_D_EYE : MEANS[z]]);
   const other = isMorning() ? [
     [COL.NONE, '', 'set', isDawn() ? 'القمر تحت الأفق عند الشروق' : 'لا نافذة رصد صباحية', isDawn() ? 'القمر يشرق بعد الشمس؛ لا يمكن رصده قبل الشروق.' : 'القمر تحت الأفق عند الشروق أو لا يسبق شروقُه شروقَ الشمس.'],
     [COL.PRE, '', 'pre', 'بعد الاقتران', 'حدث الاقتران قبل وقت الرصد؛ لا يوجد هلال متناقص.'],
@@ -1155,7 +1359,7 @@ const moonEvent=g=>isMorning()?g.moonrise:g.moonset;
 const apparentEvent=g=>isMorning()?g.apparentSunrise:g.apparentSunset;
 const sunName=()=>isMorning()?'شروق الشمس':'غروب الشمس';
 const moonName=()=>isMorning()?'شروق القمر':'غروب القمر';
-const ageName=()=>isMorning()?'الزمن حتى الاقتران':'العمر';
+const ageName=()=>isMorning()?'الزمن حتى الاقتران عند '+timeLabel():'العمر عند أفضل وقت';
 const ageValue=g=>isMorning()?-g.ageHours:g.ageHours;
 let followToday = true;
 S.date = inRange(today()) ? today() : '2026-12-09'; S.date2 = inRange(addDays(S.date, 1)) ? addDays(S.date, 1) : S.date;
@@ -1174,7 +1378,12 @@ function fmtTime(t, withDate) {
   try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: S.loc.tz || 'UTC', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, withDate ? { day: '2-digit', month: '2-digit' } : {})).format(d); }
   catch (e) { return d.toISOString().slice(11, 16) + ' UT'; }
 }
-const pct = p => p < .001 ? '<0.1%' : (100 * p).toFixed(p < .1 ? 1 : 0) + '%';
+/* R19.1 audit: a percentage is rounded for display, except where rounding would reach a zone border (10, 50, 75%)
+   that the true value is below; there it is truncated (49.74% -> 49%, 74.98% -> 74%, 9.998% -> 9.9%), so a ring or
+   table never shows the border value next to the zone below it. */
+const ZONE_PCT = [10, 50, 75];
+const zsafe = (x, d) => { const r = +x.toFixed(d); return ZONE_PCT.some(T => x < T && r >= T) ? Math.floor(x * 10 ** d) / 10 ** d : r; };
+const pct = p => p < .001 ? '<0.1%' : zsafe(100 * p, p < .1 ? 1 : 0).toFixed(p < .1 ? 1 : 0) + '%';
 const html = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fx = (x, n = 2) => Number.isFinite(x) ? x.toFixed(n) : '—';
 
@@ -1271,7 +1480,14 @@ let base, texBase, grid = null, job = 0, tex = null, texDirty = true;
 const LAYERS = { political: { map: null, globe: 'earth_8k.jpg' }, sat: { map: 'map2d_sat.jpg', globe: 'earth_8k.jpg' }, relief: { map: 'map2d_relief.jpg', globe: 'relief_8k.jpg' } };
 const hdURL = n => (globalThis.SN_HD_INLINE && SN_HD_INLINE[n]) || 'hd/' + n;
 const imgCache = new Map();
-const getImg = src => { if (!imgCache.has(src)) imgCache.set(src, load(src).catch(e => { imgCache.delete(src); throw e; })); return imgCache.get(src); };
+/* R19.1: when index.html is opened straight from the disk (file://), Chromium treats each image file as cross-origin;
+   drawing one taints the canvas, and the globe's WebGL upload (and PNG export) then throw, leaving the globe blank.
+   Such an image is refused here, so the layer falls back to the embedded standard image, with a one-time notice. */
+const clean = i => { try { const c = document.createElement('canvas'); c.width = c.height = 1; const f = c.getContext('2d'); f.drawImage(i, 0, 0, 1, 1); f.getImageData(0, 0, 1, 1); return true; } catch (e) { return false; } };
+let hdNoted = false;
+const hdNote = () => { if (hdNoted) return; hdNoted = true; setTimeout(() => toast('طبقات HD لا تعمل عند فتح index.html مباشرة من القرص. افتح SharjahAtlas_v1.8.html أو تطبيق أندرويد. تُعرض الآن الطبقة العادية.', 6000), 300); };
+const getImg = src => { if (!imgCache.has(src)) imgCache.set(src, load(src).then(i => { if (clean(i)) return i; const e = new Error('tainted image: ' + src.slice(0, 40)); e.tainted = true; throw e; })
+  .catch(e => { if (e && e.tainted) hdNote(); else imgCache.delete(src); throw e; })); return imgCache.get(src); };
 let baseStd, globeStd, layerJob = 0;
 async function applyLayer() {
   const id = ++layerJob, L = LAYERS[S.layer] || LAYERS.sat;
@@ -1460,8 +1676,8 @@ function buildTex() {
   const hw=initGPU(),tw=hw?Math.min(texBase.naturalWidth,hw.max,cap):1440,th=Math.floor(tw/2),c=document.createElement('canvas');c.width=tw;c.height=th;const f=c.getContext('2d');
   f.drawImage(texBase,0,0,tw,th);
   if(gridFits()&&grid.layer){f.globalAlpha=S.layer==='political'?.85:.62;f.drawImage(grid.layer,0,th*(90-LAT)/180,tw,th*LAT/90);f.globalAlpha=1;const cap=th*(90-LAT)/180;f.fillStyle='rgb(112,128,152)';f.fillRect(0,0,tw,cap);f.fillRect(0,th-cap,tw,cap);}
-  if(hw){const gl=hw.gl;gl.bindTexture(gl.TEXTURE_2D,hw.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);if(gl.getError()!==gl.NO_ERROR){gpu=null;return buildTex();}}
-  else tex=f.getImageData(0,0,tw,th).data;
+  if(hw){const gl=hw.gl;gl.bindTexture(gl.TEXTURE_2D,hw.texture);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);}catch(e){console.warn('globe texture',e);if(texBase!==globeStd){texBase=globeStd;return buildTex();}gpu=null;return buildTex();}if(gl.getError()!==gl.NO_ERROR){gpu=null;return buildTex();}}
+  else{try{tex=f.getImageData(0,0,tw,th).data;}catch(e){if(texBase!==globeStd){texBase=globeStd;return buildTex();}throw e;}}
   $('globeQuality').textContent=`${hw?'WebGL':'Canvas CPU'} · ${tw} × ${th} · ${S.layer==='relief'?'تضاريس NASA GEBCO مظللة':'NASA Blue Marble NG'} · WGS84 / شبكة فلكية ${S.step}°`;texDirty=false;
 }
 function drawGlobe() { if (S.page !== 'globe' || !texBase || queued) return; queued = true; requestAnimationFrame(() => { queued = false; renderGlobe(); }); }
@@ -1510,7 +1726,7 @@ function skyDiagram(g) { // moon relative to the sun at best time; looking west,
 ACTIONS.point = () => {
   const g = analyse(), v = verdictOf(g), pass = g.status === 'PASS', ok = shown(g);
   const warns = ok ? (g.danjon ? '<span class="warn">دون حد دانجون</span>' : '') + (g.support === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') + (g.sunsetBeforeConjunction ? '<span class="warn">الغروب قبل الاقتران؛ التصنيف عند أفضل وقت</span>' : '') : '';
-  const meaning = ok && MEANS[g.zone] ? `<small class="vmean">${ZONE_ICON[g.zone] ? gicon(ZONE_ICON[g.zone]) : ''}${html(MEANS[g.zone])} <button class="guidebtn" data-guide>دليل الألوان</button></small>` : '<small class="vmean"><button class="guidebtn" data-guide>دليل الألوان</button></small>';
+  const meaning = ok && MEANS[g.zone] ? `<small class="vmean">${ZONE_ICON[g.zone] ? gicon(ZONE_ICON[g.zone]) : ''}${html(meansFor(g))} <button class="guidebtn" data-guide>دليل الألوان</button></small>` : '<small class="vmean"><button class="guidebtn" data-guide>دليل الألوان</button></small>';
   $('pointOut').innerHTML = verdictCard(v, modeTitle() + ' · ' + S.loc.name, meaning + warns) +(ok && !isDawn() ? rings(g) : '') +
     (pass ? `<div class="card flush">${skyDiagram(g)}</div><div class="stats">${stat(fx(g.arcv) + '°', 'قوس الرؤية')}${stat(fx(g.w, 3) + '′', 'عرض الهلال')}${stat(fx(g.arcl) + '°', 'الاستطالة')}${stat(fx(g.lag, 0) + ' min', 'المكث')}${stat(fx(ageValue(g), 1) + ' h', ageName())}${stat(fx(g.daz, 1) + '°', 'فرق السمت')}</div>` : '') +
     `<div class="list">${item('الاقتران', fmtTime(g.tconj, true))}${item(sunName()+' الهندسي', fmtTime(sunEvent(g), true)) + item(sunName()+' الظاهري التقريبي', fmtTime(apparentEvent(g), true))}${pass ? item(timeLabel(), fmtTime(g.tb)) + item(moonName(), fmtTime(moonEvent(g))) : ''}${item('الإحداثيات', S.loc.lat.toFixed(3) + ', ' + S.loc.lon.toFixed(3))}${item('المنطقة الزمنية', zoneLabel())}${item('المحرك الفلكي', EN[engOf()])}</div>` +
@@ -1528,7 +1744,7 @@ function engineTable(a, b) {
   const row = (name, f, show, diff) => { const x = f(a), y = f(b), ok = Number.isFinite(x) && Number.isFinite(y); return `<tr><td>${name}</td><td class="val" dir="ltr">${show(x)}</td><td class="val" dir="ltr">${show(y)}</td><td class="val" dir="ltr">${ok ? diff(x, y) : '—'}</td></tr>`; };
   const T = (n, f) => row(n, f, fmtSec, (x, y) => sign(y - x, 1) + ' s');
   const deg = (n, f) => row(n, f, x => fx(x, 4) + '°', (x, y) => sign((y - x) * 3600, 2) + '″');
-  const pc = (n, k) => row(n, g => shown(g) && !isDawn() ? 100 * g[k] : NaN, x => fx(x, 2) + '%', (x, y) => sign(y - x, 3) + ' pt');
+  const pc = (n, k) => row(n, g => shown(g) && !isDawn() ? 100 * g[k] : NaN, x => Number.isFinite(x) ? zsafe(x, 2).toFixed(2) + '%' : '—%', (x, y) => sign(y - x, 3) + ' pt');
   const va = verdictOf(a), vb = verdictOf(b);
   return `<div class="card"><h4>مقارنة المحركين<small>${html(S.loc.name)} · ${S.date}</small></h4><div class="tablewrap"><table class="etable"><thead><tr><th></th><th>DE440</th><th>التقليدي</th><th>الفرق</th></tr></thead><tbody>
   <tr><td>النتيجة</td><td class="val"><span class="tag" style="--c:${rgb(va.c)}">${va.z}</span></td><td class="val"><span class="tag" style="--c:${rgb(vb.c)}">${vb.z}</span></td><td class="val">${va.z === vb.z && a.status === b.status ? 'متطابقة' : '<b class="warnc">مختلفة</b>'}</td></tr>
@@ -1612,7 +1828,7 @@ $('search').oninput = renderCountries;
 ACTIONS.compare = () => {
   const a = analyse(S.date), b = analyse(S.date2);
   const row = (n, f, d = 2) => { const x = f(a), y = f(b), df = y - x; return `<tr><td>${n}</td><td class="val">${fx(x, d)}</td><td class="val">${fx(y, d)}</td><td class="val ${df > 0 ? 'up' : df < 0 ? 'down' : ''}">${Number.isFinite(df) ? (df > 0 ? '+' : '') + df.toFixed(d) : '—'}</td></tr>`; };
-  const P = (g, k) => shown(g) && !isDawn() ? 100 * g[k] : NaN;
+  const P = (g, k) => shown(g) && !isDawn() ? zsafe(100 * g[k], 1) : NaN;
   $('compareOut').innerHTML = `<div class="rings">${[[S.date, a], [S.date2, b]].map(([d, g]) => { const v = verdictOf(g); return `<div class="ring"><span dir="ltr">${d}</span><div class="letter" style="--c:${rgb(v.c)};margin:8px auto">${v.z}</div><span>${v.t}${shown(g)&&g.support===false?' · خارج البيانات':''}</span></div>`; }).join('')}</div>
   <div class="card"><table><thead><tr><th></th><th dir="ltr">${S.date.slice(5)}</th><th dir="ltr">${S.date2.slice(5)}</th><th>الفرق</th></tr></thead><tbody>
   ${row(isMorning()?'مؤشر عام %':'أي رؤية %', g => P(g, 'pAny'), 1)}${row(isMorning()?'مؤشر العين %':'العين %', g => P(g, 'pEye'), 1)}${row('قوس الرؤية °', g => g.arcv)}${row('العرض ′', g => g.w, 3)}${row('الاستطالة °', g => g.arcl)}${row('المكث (د)', g => g.lag, 0)}${row(ageName()+' (سا)', ageValue, 1)}</tbody></table></div>`;
@@ -1648,7 +1864,7 @@ function lab() {
   const border = k => q => { let lo = -10, hi = 40; for (let i = 0; i < 32; i++) { const m = (lo + hi) / 2; if (margins({ arcv: m, w: q })[k] >= 0) hi = m; else lo = m; } return hi; };
   let gl = ''; for (let a = 0; a <= 20; a += 5) gl += `<line x1="34" x2="350" y1="${Y(a)}" y2="${Y(a)}" stroke="#ffffff18" stroke-width="1"/><text x="28" y="${Y(a) + 4}" text-anchor="end">${a}°</text>`;
   for (const q of [.2, .5, .8, 1.1, 1.4]) gl += `<text x="${X(q)}" y="224" text-anchor="middle">${q}′</text>`;
-  $('labOut').innerHTML = verdictCard({ z, c: COL[z], t: LABEL[z] }, NAME, inside === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') +
+  $('labOut').innerHTML = verdictCard({ z, c: COL[z], t: labelR19(z, r) }, NAME, inside === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') +
     `<div class="rings">${ring(r.pAny, 'بالأداة أو العين', '#35a8ff')}${ring(r.pEye, 'بالعين المجردة', '#30d158')}</div>
     <div class="card"><svg class="chart" viewBox="0 0 360 232" role="img" aria-label="حدود الرؤية"><clipPath id="cl"><rect x="34" y="14" width="316" height="192"/></clipPath>${gl}${ZONES.map((n, k) => curve(border(k), rgb(COL[n]))).join('')}<circle cx="${X(w)}" cy="${Y(A)}" r="7" fill="#fff" stroke="#1b6dff" stroke-width="3"/></svg>
     <div class="legend">${[...ZONES].reverse().map(n => `<span><i style="background:${rgb(COL[n])}"></i>حد ${n}</span>`).join('')}</div></div>`;
@@ -1665,7 +1881,7 @@ ACTIONS.report = async () => {
  const id=++reportJob,g=analyse(),v=verdictOf(g),ok=shown(g),mode=modeTitle();
  const result=`${v.z} — ${v.t}`;
  const assessment=ok?`نتيجة ${S.loc.name}: ${result}. ${isDawn()?'موقع هندسي فقط، وليس حكمًا بالرؤية.':isMorning()?'مؤشرات استقرائية غير معايرة صباحيًا.':g.support===false?'خارج دعم التدريب؛ يلزم الحذر.':'تصنيف بحثي لا يثبت الرؤية.'}`:`نتيجة ${S.loc.name}: ${result}. لا يصح إصدار درجة رؤية لهذه الحالة.`;
- $('sheet').innerHTML=`<header class="rhead"><div><b>☾ SHARJAH ATLAS</b><small>Professional Report</small></div><div><h3>تقرير فلكي احترافي لرؤية الهلال</h3><p>Professional Crescent Visibility Report</p><small>${html(S.loc.name)} · ${html(mode)}</small></div><div><b>إعداد وتصميم</b><small>الفيزيائي عمر الباز</small><small>${EN_SHORT[engOf()]} · R19 · v1.9</small></div></header><div class="rthree">${reportBox('بيانات التقرير | Report Info',reportTable([['تاريخ الإصدار',new Date().toISOString().slice(0,10)],['تاريخ الحالة',S.date],['اليوم',dateText(S.date,{weekday:'long'})],['نوع الرصد',isMorning()?'صباحي':'مسائي'],['المحرك الفلكي',engOf()==='de440'?'JPL DE440 (float32) · UT1≈UTC':'Meeus 47 + VSOP87 · ΔT: IERS/Espenak–Meeus']]))}${reportBox('بيانات الموقع | Site Information',reportTable([['الموقع',S.loc.name],['خط العرض',fx(S.loc.lat,4)+'°'],['خط الطول',fx(S.loc.lon,4)+'°'],['النظام','WGS84'],['أساس التاريخ',S.loc.tz?'مدني محلي':'شمسي متوسط'],['توقيت العرض',zoneLabel()]]))}${reportBox('بيانات الاقتران | Conjunction',reportTable([['المركزي UTC',utcFull(g.tconj)],['المركزي محلي',localFull(g.tconj)],['الاقتران السطحي','غير محسوب في R19'],[ageName()+' (ساعة)',fx(ageValue(g),2)]]))}</div><div class="rmain">${reportBox('خريطة رؤية الهلال | Visibility Map','<div id="repMap"></div><p class="rmapnote">تاريخ شمسي متوسط لكل خط طول · النطاق ±80° · شبكة '+S.step+'° · نقطة الموقع بالتوقيت المحدد في التقرير.</p>','rmap')}${reportBox('تفاصيل الهلال | Parameters',reportTable([[sunName()+' UTC',utcFull(sunEvent(g))],[sunName()+' محلي',localFull(sunEvent(g))],[moonName()+' UTC',utcFull(moonEvent(g))],[moonName()+' محلي',localFull(moonEvent(g))],['المكث (دقيقة)',fx(g.lag,2)],[timeLabel()+' محلي',localFull(g.tb)],['الإضاءة %',fx(g.illum,3)],['ارتفاع القمر °',fx(g.moonAlt,4)],['ارتفاع الشمس °',fx(g.sunAlt,4)],['ARCL °',fx(g.arcl,4)],['ARCV °',fx(g.arcv,4)],['DAZ ° (مطلق)',fx(Math.abs(g.daz),4)],['W ′',fx(g.w,4)],[isDawn()?'نوع التقييم':'V R19 °',isDawn()?'هندسي':fx(g.V,4)],['مؤشر عام',ok&&!isDawn()?pct(g.pAny):'—'],['مؤشر العين',ok&&!isDawn()?pct(g.pEye):'—']])+`<div class="rverdict" style="border-color:${rgb(v.c)}"><b style="color:${rgb(v.c)}">${html(result)}</b></div>`,'rparams')}</div>${reportBox('الخلاصة المهنية | Professional Assessment',`<p>${html(assessment)}</p><p class="rcaution">نتائج بحثية لا تعتمد لإثبات الرؤية أو إعلان أوائل الأشهر. ${isDawn()?'الارتفاع الموجب لا يثبت الرؤية.':isMorning()?'المعاملات الصباحية غير معايرة رصديًا.':''}</p>`)}<div class="rthree">${reportBox('إعدادات الخريطة | Map Settings',reportTable([['دقة الشبكة',S.step+'°'],['نطاق العرض','±80°'],['النمط',isDawn()?'ارتفاع القمر + بوابات أقرب عقدة':'استيفاء حدود R19']]))}${reportBox('ملاحظات | Scientific Notes',reportTable([['المعيار',isDawn()?'ALBAZ −4° (Geometry)':'Sharjah R19'],['وقت التقييم',methodTitle()],['الأفق','هندسي؛ بلا انكسار']]))}${reportBox('سبب الحكم | Decision Reason',`<p>${html(result)} · ARCV=${fx(g.arcv,3)}° · W=${fx(g.w,4)}′. ${isDawn()?'هندسي فقط.':isMorning()?'استقراء غير معاير.':g.support===false?'خارج دعم التدريب.':''}</p>`)}</div><footer>أطلس الشارقة الذكي · IQ200 ALFA SCIENTIFIC · الفيزيائي عمر الباز · إصدار 1.8 بحثي</footer>`;
+ $('sheet').innerHTML=`<header class="rhead"><div><b>☾ SHARJAH ATLAS</b><small>Professional Report</small></div><div><h3>تقرير فلكي احترافي لرؤية الهلال</h3><p>Professional Crescent Visibility Report</p><small>${html(S.loc.name)} · ${html(mode)}</small></div><div><b>إعداد وتصميم</b><small>الفيزيائي عمر الباز</small><small>${EN_SHORT[engOf()]} · R19 · v1.9.1</small></div></header><div class="rthree">${reportBox('بيانات التقرير | Report Info',reportTable([['تاريخ الإصدار',today()],['تاريخ الحالة',S.date],['اليوم',dateText(S.date,{weekday:'long'})],['نوع الرصد',isMorning()?'صباحي':'مسائي'],['المحرك الفلكي',engOf()==='de440'?'JPL DE440 (float32) · UT1≈UTC':'Meeus 47 + VSOP87 · ΔT: IERS/Espenak–Meeus']]))}${reportBox('بيانات الموقع | Site Information',reportTable([['الموقع',S.loc.name],['خط العرض',fx(S.loc.lat,4)+'°'],['خط الطول',fx(S.loc.lon,4)+'°'],['النظام','WGS84'],['أساس التاريخ',S.loc.tz?'مدني محلي':'شمسي متوسط'],['توقيت العرض',zoneLabel()]]))}${reportBox('بيانات الاقتران | Conjunction',reportTable([['المركزي UTC',utcFull(g.tconj)],['المركزي محلي',localFull(g.tconj)],['الاقتران السطحي','غير محسوب في R19'],[ageName()+' (ساعة)',fx(ageValue(g),2)]]))}</div><div class="rmain">${reportBox('خريطة رؤية الهلال | Visibility Map','<div id="repMap"></div><p class="rmapnote">تاريخ شمسي متوسط لكل خط طول · النطاق ±80° · شبكة '+S.step+'° · نقطة الموقع بالتوقيت المحدد في التقرير.</p>','rmap')}${reportBox('تفاصيل الهلال | Parameters',reportTable([[sunName()+' UTC',utcFull(sunEvent(g))],[sunName()+' محلي',localFull(sunEvent(g))],[moonName()+' UTC',utcFull(moonEvent(g))],[moonName()+' محلي',localFull(moonEvent(g))],['المكث (دقيقة)',fx(g.lag,2)],[timeLabel()+' محلي',localFull(g.tb)],['الإضاءة %',fx(g.illum,3)],['ارتفاع القمر °',fx(g.moonAlt,4)],['ارتفاع الشمس °',fx(g.sunAlt,4)],['ARCL °',fx(g.arcl,4)],['ARCV °',fx(g.arcv,4)],['DAZ ° (مطلق)',fx(Math.abs(g.daz),4)],['W ′',fx(g.w,4)],[isDawn()?'نوع التقييم':'V R19 °',isDawn()?'هندسي':fx(g.V,4)],['مؤشر عام',ok&&!isDawn()?pct(g.pAny):'—'],['مؤشر العين',ok&&!isDawn()?pct(g.pEye):'—']])+`<div class="rverdict" style="border-color:${rgb(v.c)}"><b style="color:${rgb(v.c)}">${html(result)}</b></div>`,'rparams')}</div>${reportBox('الخلاصة المهنية | Professional Assessment',`<p>${html(assessment)}</p><p class="rcaution">نتائج بحثية لا تعتمد لإثبات الرؤية أو إعلان أوائل الأشهر. ${isDawn()?'الارتفاع الموجب لا يثبت الرؤية.':isMorning()?'المعاملات الصباحية غير معايرة رصديًا.':''}</p>`)}<div class="rthree">${reportBox('إعدادات الخريطة | Map Settings',reportTable([['دقة الشبكة',S.step+'°'],['نطاق العرض','±80°'],['النمط',isDawn()?'ارتفاع القمر + بوابات أقرب عقدة':'استيفاء حدود R19']]))}${reportBox('ملاحظات | Scientific Notes',reportTable([['المعيار',isDawn()?'ALBAZ −4° (Geometry)':'Sharjah R19'],['وقت التقييم',methodTitle()],['الأفق','هندسي؛ بلا انكسار']]))}${reportBox('سبب الحكم | Decision Reason',`<p>${html(result)} · ARCV=${fx(g.arcv,3)}° · W=${fx(g.w,4)}′. ${isDawn()?'هندسي فقط.':isMorning()?'استقراء غير معاير.':g.support===false?'خارج دعم التدريب.':''}</p>`)}</div><footer>أطلس الشارقة الذكي · IQ200 ALFA SCIENTIFIC · الفيزيائي عمر الباز · إصدار 1.8 بحثي</footer>`;
  await ready;if(id!==reportJob||!$('repMap'))return;
  $('repMap').innerHTML=gridFits()&&paint()?`<img alt="خريطة الرؤية" src="${exportCanvas($('map')).toDataURL('image/jpeg',.92)}">`:mappable(S.date)?'<button class="repbtn" data-act="repmap">احسب خريطة التقرير</button><p class="rmapnote">الخريطة لم تُحسب بعد.</p>':'<p class="rmapnote">خارج نافذة الهلال المختار؛ لا خريطة لهذه الحالة.</p>';
 };
