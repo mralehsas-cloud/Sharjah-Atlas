@@ -282,7 +282,7 @@ html.iq-lock,html.iq-lock body{overflow:hidden}
 </script>
 <div id="app">
   <header class="hero" id="hero">
-    <div class="hero-top"><span class="ver">v1.9.3 · SHARJAH R19 HD</span><button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hero-top"><span class="ver">V1.9.6 · FINAL SCIENTIFIC TEXT EDITION</span><button class="iconbtn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
     <div class="hero-body"><div class="logo" aria-hidden="true"><i></i></div><div><h1>أطلس الشارقة الذكي</h1><p>196 دولة وعاصمة</p></div></div>
     <span class="badge">SMART ATLAS</span>
     <svg class="hills" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C50 4 80 34 130 22S210 4 260 24 350 8 400 20V40z"/></svg>
@@ -341,7 +341,7 @@ html.iq-lock,html.iq-lock body{overflow:hidden}
         <button class="item" data-guide><div><b>دليل ألوان معيار الشارقة</b><small>معنى الفئات الاحتمالية A–E والحالات الهندسية؛ لا يُحسب احتمال خاص بأداة بعينها.</small></div><span class="tag" style="--c:linear-gradient(90deg,rgb(22,163,90),rgb(245,196,35),rgb(214,54,66))">؟</span></button>
         <div class="item"><div><b>معيار الشارقة المصحح (R19)</b><small>إعادة صياغة بحثية لمعيار الشارقة (الأصلي: M. Talafha): قوس الرؤية وعرض الهلال عند أفضل وقت</small></div></div>
         <div class="item"><div><b>المحرك الأول: JPL DE440</b><small>⁦2008–2050⁩ · يعمل دون إنترنت · مقارنة تاريخية مذكورة في الإصدار السابق؛ التحقق المستقل الجديد يحتاج نتائج موثقة</small></div></div>
-        <button class="item" data-go="engines"><div><b>المحرك الثاني: التقليدي (Meeus + VSOP87)</b><small>⁦1800–2200⁩ · نظرية تحليلية مستقلة: القمر من جداول Meeus الكاملة (الفصل 47) والشمس من VSOP87. تُعرض الفروق المحسوبة للحالة المحددة في مختبر المحركين؛ لا تمثل ضمانًا عامًا للدقة. إصدار 1.9.3 بحثي.</small></div><span class="tag" style="--c:linear-gradient(90deg,#ff9f68,#b4462a)">⇄</span></button>
+        <button class="item" data-go="engines"><div><b>المحرك الثاني: التقليدي (Meeus + VSOP87)</b><small>⁦1800–2200⁩ · نظرية تحليلية مستقلة: القمر من جداول Meeus الكاملة (الفصل 47) والشمس من VSOP87. تُعرض الفروق المحسوبة للحالة المحددة في مختبر المحركين؛ لا تمثل ضمانًا عامًا للدقة. إصدار 1.9.6 بحثي.</small></div><span class="tag" style="--c:linear-gradient(90deg,#ff9f68,#b4462a)">⇄</span></button>
         <div class="item"><div><b>طبقات الخرائط عالية الدقة</b><small>NASA Earth Observatory: Blue Marble Next Generation (يوليو 2004، تضاريس وأعماق) 8000×4000، وتضاريس مظللة من صورة الارتفاعات GEBCO لدى NASA. عرض مرئي فقط.</small></div></div>
       <div class="item"><div><b>NASA Blue Marble / Basemap data 2.0.0</b><small>5400×2700 · MIT · بيانات مرئية ثابتة وليست بثًا حيًا. GeoJSON WGS84.</small></div></div></div>
       <p class="note">الخريطة: تاريخ شمسي متوسط؛ العواصم: تاريخ مدني. الغروب الهندسي أساس R19؛ والوضع الصباحي يتيح استقراء R19 عند 4/9 أو اختبارًا هندسيًا مستقلًا عند ارتفاع الشمس −4° دون ادعاء رؤية؛ الظاهري التقريبي للعرض فقط. المناطق فوق ±80° غير محسوبة على الخريطة. التصنيف عند أفضل وقت. تطبيق بحثي مستقل، لا يمثل جامعة الشارقة أو أي جهة رسمية، ولم يثبت رصدياً أنه أدق من غيره. لا تُعلن به أوائل الأشهر.</p>
@@ -834,7 +834,7 @@ function geometry(s, from, to, tol, apparent = false) {
   if (moonAltSunset <= 0) return { status: 'MOON_BELOW_AT_SUNSET', sunset, moonAltSunset, apparentSunset };
   const sunrise = cross(sunAlt, sunset + 1, sunset + 27 * 3600, 1800, false, 30);
   if (!isFinite(sunrise)) return { status: 'NO_NEXT_SUNRISE', sunset, apparentSunset };
-  const moonset = cross(moonAlt, sunset + 0.01, sunrise, 1200, true, tol);
+  const moonset = (moonAlt(sunset + 0.01) <= 0 ? (()=>{let lo=sunset,hi=sunset+0.01;for(let i=0;i<32 && hi-lo>1e-6;i++){const m=lo+(hi-lo)/2;if(moonAlt(m)>0)lo=m;else hi=m;}return hi;})() : cross(moonAlt, sunset + 0.01, sunrise, 1200, true, tol));
   if (!isFinite(moonset)) return { status: 'NO_MOONSET_BEFORE_SUNRISE', sunset, apparentSunset };
   const lag = (moonset - sunset) / 60;
   if (!(lag > 0)) return { status: 'NONPOSITIVE_LAG', sunset, apparentSunset };
@@ -864,7 +864,7 @@ function morningGeometry(s, from, to, tol, apparent = false) {
   if (moonAltSunrise <= 0) return {...g,status:'MOON_BELOW_AT_SUNRISE'};
   const previousSunset = -cross(x=>sunAlt(-x), -sunrise+1, -sunrise+27*3600, 1800, false, 30);
   if (!Number.isFinite(previousSunset)) return {...g,status:'NO_PREVIOUS_SUNSET'};
-  const moonrise = -cross(x=>moonAlt(-x), -sunrise+0.01, -previousSunset, 1200, true, tol);
+  const moonrise = (moonAlt(sunrise - 0.01) <= 0 ? (()=>{let lo=sunrise-0.01,hi=sunrise;for(let i=0;i<32 && hi-lo>1e-6;i++){const m=lo+(hi-lo)/2;if(moonAlt(m)>0)hi=m;else lo=m;}return lo;})() : -cross(x=>moonAlt(-x), -sunrise+0.01, -previousSunset, 1200, true, tol));
   if (!Number.isFinite(moonrise)) return {...g,status:'NO_MOONRISE_AFTER_SUNSET'};
   const lag = (sunrise-moonrise)/60;
   if (!(lag>0)) return {...g,status:'NONPOSITIVE_LAG'};
@@ -887,7 +887,7 @@ function dawnGeometry(s, from, to, tol, apparent = false) {
   const anchor=Number.isFinite(sunrise)?sunrise:tb;
   // same scan steps as the 4/9 branch (roots are refined to tol; the step only bounds the search)
   const previousSunset=-cross(t=>sunAlt(-t),-tb,-tb+27*3600,1800,false,30);
-  const moonrise=Number.isFinite(previousSunset)?-cross(t=>moonAlt(-t),-anchor+.01,-previousSunset,1200,true,tol):NaN;
+  const moonrise=!Number.isFinite(previousSunset)?NaN:(moonAlt(anchor)>0&&moonAlt(anchor-.01)<=0)?(()=>{let lo=anchor-.01,hi=anchor;for(let i=0;i<32&&hi-lo>1e-6;i++){const m=lo+(hi-lo)/2;if(moonAlt(m)>0)hi=m;else lo=m;}return lo;})():-cross(t=>moonAlt(-t),-anchor+.01,-previousSunset,1200,true,tol);
   const lag=Number.isFinite(sunrise)&&Number.isFinite(moonrise)&&sunrise>moonrise?(sunrise-moonrise)/60:NaN;
   if (!Number.isFinite(sunrise)) return {status:'NO_SUNRISE',sunMinus4:tb,apparentSunrise};
   const moonAltSunrise=moonAlt(sunrise);
@@ -995,18 +995,18 @@ $('menugrid').innerHTML = Object.keys(PAGES).map(k => `<button data-go="${k}">${
 $('tabbar').innerHTML = [['home', 'الرئيسية'], ['map', '2D'], ['globe', '3D'], ['report', 'التقرير']].map(([k, n]) => `<button data-go="${k}" data-tab="${k}"><svg viewBox="0 0 24 24">${I[k]}</svg>${n}</button>`).join('');
 
 /* ---------- criteria ---------- */
-const COL = { A: [22, 163, 90], B: [138, 204, 74], C: [245, 196, 35], D: [247, 135, 55], E: [214, 54, 66], F: [128, 30, 52], PRE: [150, 158, 175], OLD: [118, 98, 150], NONE: [66, 76, 94], POLAR: [96, 118, 142], DAWN:[21,170,166], DAWN_LOW:[180,70,82] };
+const COL = { A: [22, 156, 80], B: [148, 211, 109], C: [205, 88, 174], D: [72, 158, 231], E: [125, 135, 148], F: [128, 30, 52], PRE: [171, 35, 30], OLD: [137, 123, 162], NONE: [124, 139, 158], POLAR: [124, 139, 158], IMP: [171, 35, 30], DAWN:[21,170,166], DAWN_LOW:[196,132,28] };
 /* R19 gives two probabilities: naked eye (pEye) and any means, eye or optical aid (pAny). The zones are
    A: pEye ≥ 75% · B: pEye 50–75% · C: pAny ≥ 50%, pEye < 50% · D: pAny 10–50% · E: pAny < 10%.
    No separate instrument probability is calculated by R19. */
-const LABEL = { A: 'احتمال مرتفع للرؤية بالعين المجردة', B: 'احتمال رؤية بالعين المجردة 50% إلى أقل من 75%', C: 'احتمال رؤية بأي وسيلة ≥50%؛ العين أقل من 50%', D: 'احتمال رؤية بأي وسيلة 10% إلى أقل من 50%', E: 'احتمال رؤية بأي وسيلة أقل من 10%' };
-const SHORT = { A: 'العين 75% فأكثر', B: 'العين 50% إلى أقل من 75%', C: 'أي وسيلة 50% فأكثر؛ العين أقل من 50%', D: 'أي وسيلة 10% إلى أقل من 50%', E: 'أي وسيلة أقل من 10%' };
-const morningLabels = Object.fromEntries(Object.entries(LABEL).map(([z,t])=>[z,'صباحي غير معاير: '+t.replace('احتمال','مؤشر')]));
-const labelFor = z => z==='DAWN'?'القمر فوق الأفق عند الشمس −4° (هندسي)':z==='DAWN_LOW'?'فوق الأفق عند الشروق، تحته عند الشمس −4°':S.mode==='morning'?morningLabels[z]:LABEL[z];
+const LABEL = { A: 'رؤية متوقعة بالعين المجردة', B: 'رؤية مرجّحة بالعين المجردة دون ضمان', C: 'رؤية مرجّحة بمنظار أو تلسكوب؛ العين المجردة غير مرجّحة', D: 'رؤية غير مرجّحة؛ أفضل فرصة بمنظار أو تلسكوب', E: 'رؤية غير متوقعة بأي وسيلة وفق R19' };
+const SHORT = { A: 'متوقعة بالعين المجردة · العين 75% فأكثر', B: 'مرجّحة بالعين المجردة · العين 50% إلى أقل من 75%', C: 'مرجّحة بمنظار أو تلسكوب · أي وسيلة 50% فأكثر؛ العين أقل من 50%', D: 'غير مرجّحة؛ الأفضل بمنظار أو تلسكوب · أي وسيلة 10% إلى أقل من 50%', E: 'بلا تلوين: غير متوقعة · أي وسيلة أقل من 10%' };
+const morningLabels = Object.fromEntries(Object.entries(LABEL).map(([z,t])=>[z,'مؤشر صباحي غير معاير: '+t.replace('احتمال','مؤشر')]));
+const labelFor = z => z==='DAWN'?'القمر فوق الأفق عند الشمس −4° (هندسي)':z==='DAWN_LOW'?'القمر فوق الأفق عند الشروق وتحته عند الشمس −4° (هندسي)':S.mode==='morning'?morningLabels[z]:LABEL[z];
 // The conditional note does not alter classification or imply an instrument-specific probability.
 const EYE_NOTE_PCT = 15;
-const LABEL_D_EYE = 'احتمال رؤية منخفض؛ احتمال العين 15% فأكثر';
-const MEANS_D_EYE = 'احتمال الرؤية بأي وسيلة من 10% إلى أقل من 50%؛ احتمال العين المجردة 15% فأكثر. لا يحدد النموذج احتمال التلسكوب أو المنظار منفردًا.';
+const LABEL_D_EYE = 'رؤية غير مرجّحة؛ أفضل فرصة بمنظار أو تلسكوب، والعين المجردة غير مستبعدة';
+const MEANS_D_EYE = 'الشرط الرياضي: احتمال أي وسيلة من 10% إلى أقل من 50%، واحتمال العين المجردة 15% فأكثر؛ لا احتمال منفصل للمنظار أو التلسكوب.';
 const eyeNoted = p => !!p && Number.isFinite(p.pEye) && p.pEye >= EYE_NOTE_PCT/100;
 const labelR19 = (z,p) => z==='D' && eyeNoted(p)?LABEL_D_EYE:LABEL[z];
 const textFor = (z,p,mode=S.mode) => z==='DAWN'||z==='DAWN_LOW'?labelFor(z):mode==='morning'?morningLabels[z]:labelR19(z,p);
@@ -1017,7 +1017,19 @@ const margins = g => E.margins(g.arcv, g.w);
 const STATUS = { INVALID_INPUT: 'مدخلات غير صالحة', OUT_OF_RANGE: 'خارج المدى الزمني', NO_CIVIL_DATE: 'تاريخ مدني غير موجود', NO_SUNSET: 'لا يوجد غروب', MOON_BELOW_AT_SUNSET: 'القمر يغرب قبل الشمس', NO_NEXT_SUNRISE: 'لا يوجد شروق تالٍ', NO_MOONSET_BEFORE_SUNRISE: 'القمر لا يغرب قبل الشروق', NONPOSITIVE_LAG: 'لا يوجد مكث', NO_SUNRISE:'لا يوجد شروق', MOON_BELOW_AT_SUNRISE:'القمر تحت الأفق عند الشروق', NO_PREVIOUS_SUNSET:'لا يوجد غروب سابق', NO_MOONRISE_AFTER_SUNSET:'لا شروق للقمر خلال الليل السابق', NO_DARK_INTERVAL:'لا توجد نافذة رصد مظلمة', NO_SUN_MINUS4:'لا عبور صاعد للشمس عند −4° في التاريخ المحدد' };
 const rgb = c => `rgb(${c})`;
 const shown = g => g.status === 'PASS' && !g.beforeConjunction && !g.afterConjunction && !g.notCrescent;
-const verdictOf = g => g.status !== 'PASS' ? { z: '—', c: COL.NONE, t: STATUS[g.status] || g.status } : (g.beforeConjunction || g.afterConjunction) ? { z: '—', c: COL.PRE, t: g.afterConjunction?'بعد الاقتران':'قبل الاقتران' } : g.notCrescent ? { z: '—', c: COL.OLD, t: S.mode==='morning'?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر' } : { z: g.zone, c: COL[g.zone], t: textFor(g.zone, g) };
+const OBS = Object.freeze({optical:6.4, eye:7.7, reference:'Odeh, Experimental Astronomy 18 (2004), §7.3؛ أدنى استطالات في عينة الرصد، وليست حدود استحالة فيزيائية.'});
+function obsRegime(g,mode=S.mode){
+  if(mode!=='evening'||!shown(g)||!Number.isFinite(g.arcl))return 'NOT_APPLICABLE';
+  return g.arcl<OBS.optical?'BELOW_OPTICAL_REFERENCE':g.arcl<OBS.eye?'BELOW_EYE_REFERENCE':'AT_OR_ABOVE_EYE_REFERENCE';
+}
+const obsLimited=(g,k)=>{const r=obsRegime(g);return r==='BELOW_OPTICAL_REFERENCE'||(k==='pEye'&&r==='BELOW_EYE_REFERENCE');};
+const obsText=g=>{const r=obsRegime(g);return r==='BELOW_OPTICAL_REFERENCE'?'دون حد دانجون الرصدي (6.4°) في عينة عودة؛ الرؤية البصرية غير متوقعة، والعين دون مرجع 7.7° أيضًا.':r==='BELOW_EYE_REFERENCE'?'دون أدنى استطالة موثقة للعين المجردة (7.7°) في عينة عودة؛ لا يثبت ذلك إمكان الرؤية بالأداة.':'';};
+const obsBadge=g=>obsText(g)?`<span class="warn">${html(obsText(g))}</span>`:'';
+const obsTitle=g=>obsRegime(g)==='BELOW_OPTICAL_REFERENCE'?'رؤية الهلال غير متوقعة رصديًا':obsRegime(g)==='BELOW_EYE_REFERENCE'?'العين المجردة دون الحد الرصدي؛ '+textFor(g.zone,g):textFor(g.zone,g);
+const rawResearch=g=>`<details class="card"><summary>القيم الرياضية الخام — تفاصيل بحثية</summary><p class="note">${html(obsText(g))} ${html(OBS.reference)} الاستطالة سطحية عند أفضل وقت. القيم ناتج النموذج وليست فرصًا رصدية مثبتة. التصوير خارج هذا الحكم البصري.</p><div class="list">${item('pAny · R19',Number.isFinite(g.pAny)?(100*g.pAny).toFixed(5)+'%':'—')}${item('pEye · R19',Number.isFinite(g.pEye)?(100*g.pEye).toFixed(5)+'%':'—')}</div></details>`;
+window.atlasObservational = Object.freeze({OBS,obsRegime,obsLimited,obsText});
+const geometricGate = g => ['MOON_BELOW_AT_SUNSET','MOON_BELOW_AT_SUNRISE','NONPOSITIVE_LAG'].includes(g.status);
+const verdictOf = g => g.status !== 'PASS' ? { z: geometricGate(g)?'⊘':'—', c: geometricGate(g)?COL.IMP:COL.NONE, t: STATUS[g.status] || g.status } : (g.beforeConjunction || g.afterConjunction) ? { z: '⊘', c: COL.PRE, t: g.afterConjunction?'بعد الاقتران':'قبل الاقتران' } : g.notCrescent ? { z: '—', c: COL.OLD, t: S.mode==='morning'?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر' } : { z: g.zone, c: COL[g.zone], t: obsTitle(g) };
 
 /* ---------- colour guide: what each colour means for the observer ---------- */
 const GI = {
@@ -1035,32 +1047,32 @@ const GI = {
 const gicon = k => `<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">${GI[k]}</svg>`;
 const ZONE_ICON = { A: 'eye', B: 'eye', C: 'prob', D: 'prob', E: 'prob', DAWN: 'sun', DAWN_LOW: 'sun' };
 const MEANS = {
-  A: 'احتمال رؤيته بالعين المجردة 75% فأكثر.',
-  B: 'احتمال العين المجردة من 50% إلى أقل من 75%؛ لا ضمان للرؤية.',
-  C: 'احتمال الرؤية بأي وسيلة (العين أو أداة بصرية) 50% فأكثر؛ والعين المجردة أقل من 50%. يمكن الاستعانة بأداة، دون تقدير مستقل لاحتمالها.',
-  D: 'احتمال الرؤية بأي وسيلة من 10% إلى أقل من 50%. لا تعني الفئة حصر الرؤية بالتلسكوب.',
-  E: 'احتمال الرؤية بأي وسيلة أقل من 10%؛ ليس حكمًا بالاستحالة.',
+  A: 'الشرط الرياضي: احتمال العين المجردة 75% فأكثر.',
+  B: 'الشرط الرياضي: احتمال العين المجردة من 50% إلى أقل من 75%؛ لا ضمان للرؤية.',
+  C: 'الشرط الرياضي: احتمال أي وسيلة 50% فأكثر، والعين المجردة أقل من 50%؛ لا احتمال منفصل للمنظار أو التلسكوب.',
+  D: 'الشرط الرياضي: احتمال أي وسيلة من 10% إلى أقل من 50%؛ لا احتمال منفصل للمنظار أو التلسكوب.',
+  E: 'الشرط الرياضي: احتمال أي وسيلة أقل من 10%؛ ليس حكمًا بالاستحالة.',
   DAWN: 'هندسي فقط: مركز القمر فوق الأفق لحظة بلوغ الشمس −4°. لا يدل اللون على إمكان الرؤية.',
-  DAWN_LOW: 'هندسي فقط: القمر فوق الأفق عند الشروق وتحته عند الشمس −4°.'
+  DAWN_LOW: 'هندسي فقط: القمر فوق الأفق عند الشروق وتحته عند الشمس −4°. لا يدل اللون على إمكان الرؤية.'
 };
-const meansFor = (g, mode = S.mode) => mode==='morning' && !['DAWN','DAWN_LOW'].includes(g.zone) ? 'استقراء صباحي غير معاير؛ '+(MEANS[g.zone]||'').replaceAll('احتمال','مؤشر') : g.zone === 'D' && eyeNoted(g) ? MEANS_D_EYE : MEANS[g.zone];
+const meansFor = (g, mode = S.mode) => mode==='evening' && obsRegime(g,mode)==='BELOW_OPTICAL_REFERENCE' ? 'الشرط الرياضي: الفئة E وفق R19، والقيم الخام محفوظة في التفاصيل البحثية. حد 6.4° مرجع رصدي تجريبي لا حكم استحالة.' : mode==='morning' && !['DAWN','DAWN_LOW'].includes(g.zone) ? 'استقراء صباحي غير معاير؛ '+(MEANS[g.zone]||'').replaceAll('احتمال','مؤشر') : g.zone === 'D' && eyeNoted(g) ? MEANS_D_EYE : MEANS[g.zone];
 window.atlasVerdict = Object.freeze({ textFor, labelR19, meansFor, EYE_NOTE_PCT });   // read-only hook for tests/verdict_text_r191.js
 const GUIDE_D_EYE = ' إذا بلغ احتمال العين المجردة 15% فأكثر يظهر الحكم: «' + LABEL_D_EYE + '».';
 /* rows of the guide for the current mode: [colour, letter, icon, title, explanation] */
 function guideRows() {
   const zones = (isDawn() ? ['DAWN', 'DAWN_LOW'] : ['A', 'B', 'C', 'D', 'E']).map(z => [COL[z], isDawn() ? '' : z, ZONE_ICON[z], labelFor(z), isMorning()&&!isDawn() ? meansFor({zone:z},'morning') : z==='D'?MEANS[z]+GUIDE_D_EYE:MEANS[z]]);
   const other = isMorning() ? [
-    [COL.NONE, '', 'set', isDawn() ? 'القمر تحت الأفق عند الشروق' : 'لا نافذة رصد صباحية', isDawn() ? 'القمر يشرق بعد الشمس؛ لا يمكن رصده قبل الشروق.' : 'القمر تحت الأفق عند الشروق أو لا يسبق شروقُه شروقَ الشمس.'],
-    [COL.PRE, '', 'pre', 'بعد الاقتران', 'حدث الاقتران قبل وقت الرصد؛ لا يوجد هلال متناقص.'],
+    [COL.IMP, '⊘', 'set', isDawn() ? 'القمر تحت الأفق عند الشروق' : 'لا نافذة رصد صباحية', isDawn() ? 'القمر يشرق بعد الشمس؛ لا يمكن رصده قبل الشروق.' : 'القمر تحت الأفق عند الشروق أو لا يسبق شروقُه شروقَ الشمس.'],
+    [COL.PRE, '⊘', 'pre', 'بعد الاقتران', 'حدث الاقتران قبل وقت الرصد؛ لا يوجد هلال متناقص.'],
     [COL.OLD, '', 'old', 'خارج نافذة الهلال المتناقص', 'عمر القمر بعيد عن الاقتران لهذا الصباح.']
   ] : [
-    [COL.NONE, '', 'set', 'القمر يغرب قبل الشمس', 'الهلال تحت الأفق لحظة الغروب، فلا يمكن رؤيته بأي وسيلة.'],
-    [COL.PRE, '', 'pre', 'قبل الاقتران', 'لم يحدث الاقتران (ولادة الهلال) عند وقت الرصد؛ لا يوجد هلال جديد.'],
+    [COL.IMP, '⊘', 'set', 'القمر يغرب قبل الشمس', 'الهلال تحت الأفق لحظة الغروب، فلا يمكن رؤيته بأي وسيلة.'],
+    [COL.PRE, '⊘', 'pre', 'قبل الاقتران', 'لم يحدث الاقتران (ولادة الهلال) عند وقت الرصد؛ لا يوجد هلال جديد.'],
     [COL.OLD, '', 'old', 'ليس هلال بداية شهر', 'عمر القمر خارج نافذة الهلال الجديد لهذا التاريخ.']
   ];
   return { zones, other: other.concat([[COL.POLAR, '', 'polar', 'لا غروب أو شروق قابل للحساب', 'عروض قطبية أو لا مكث؛ لا يُحسب الرصد.']]) };
 }
-const guideRow = ([c, z, ic, t, d], brief) => `<div class="grow" style="--c:${rgb(c)}"><span class="gsw">${z}</span><span class="gic">${gicon(ic)}</span><div><b>${html(t)}</b>${brief ? '' : `<small>${html(d)}</small>`}</div></div>`;
+const guideRow = ([c, z, ic, t, d], brief) => `<div class="grow" style="--c:${rgb(c)}"><span class="gsw" style="${z==='E'?'background:transparent;border:1px dashed currentColor;color:inherit':''}">${z}</span><span class="gic">${gicon(ic)}</span><div><b>${html(t)}</b>${brief ? '' : `<small>${html(d)}</small>`}</div></div>`;
 function renderGuideCard() {
   const { zones, other } = guideRows();
   $('guideCard').innerHTML = `<div class="ghead"><h4>${isDawn() ? 'ألوان طريقة الباز (هندسية)' : 'ألوان معيار الشارقة'}</h4><button class="guidebtn" data-guide>التفاصيل</button></div>${zones.map(r => guideRow(r, true)).join('')}${guideRow(other[0], true)}`;
@@ -1069,21 +1081,21 @@ function showGuide() {
   const { zones, other } = guideRows();
   const note = isDawn() ? 'طريقة الباز اختبار هندسي لموقع القمر، وليست معيار رؤية.'
     : (isMorning() ? 'الوضع الصباحي استقراء لمعاملات R19 المسائية، غير معاير على أرصاد صباحية؛ الألوان مؤشرات فقط. ' : '') +
-      'نموذج R19 يعطي احتمالين: الرؤية بالعين المجردة، والرؤية بأي وسيلة (العين أو أداة بصرية). لا يحسب النموذج احتمال المنظار أو التلسكوب منفردًا. الفئة E ليست استحالة. ' + (isMorning()?'التقييم عند الشروق ناقص 4/9 المكث.':'التقييم عند الغروب زائد 4/9 المكث.') + '';
+      'نموذج R19 يعطي احتمالين: الرؤية بالعين المجردة، والرؤية بأي وسيلة (العين أو منظار أو تلسكوب). لا يحسب النموذج احتمالًا منفصلًا للمنظار أو التلسكوب. عنوان كل لون حكم رصدي يُقرأ من الاحتمالين: «متوقعة» 75% فأكثر، و«مرجّحة» 50% فأكثر، و«غير مرجّحة» أقل من 50%، و«غير متوقعة» أقل من 10%، و«غير مستبعدة» للعين في D عند 15% فأكثر. و«الشرط الرياضي» حد الفئة في R19. الفئة E بلا تلوين على الخريطة، وليست استحالة. الحكم القطعي للأحمر وحده، وهو للبوابات الهندسية والزمنية الحالية في R19، وليس تعريف الاقتران السطحي لعودة. ' + (isMorning()?'التقييم عند الشروق ناقص 4/9 المكث.':'التقييم عند الغروب زائد 4/9 المكث.') + '';
   $('peekBody').innerHTML = `<div class="peekhead"><div><h3>${isDawn() ? 'ألوان طريقة الباز' : 'دليل ألوان معيار الشارقة'}</h3><small>${html(modeTitle())}</small></div><button class="iconbtn" data-peekclose aria-label="إغلاق">✕</button></div>
     <div class="guide">${zones.map(r => guideRow(r)).join('')}<h5>حالات بلا تصنيف</h5>${other.map(r => guideRow(r)).join('')}
-    ${isMorning() ? '' : `<h5>تخطيط فوق الخريطة</h5><div class="grow" style="--c:rgb(15,15,35)"><span class="gsw hatch"></span><span class="gic"></span><div><b>خطوط داكنة: خارج بيانات التدريب</b><small>التصنيف استقراء خارج نطاق الأرصاد التي دُرّب عليها النموذج؛ الثقة أقل.</small></div></div><div class="grow" style="--c:#fff"><span class="gsw hatch"></span><span class="gic"></span><div><b>خطوط بيضاء: دون حد دانجون</b><small>الاستطالة أقل من 6.4°، ويتعذر عادة تكوّن قوس الهلال المضيء.</small></div></div>`}</div>
+    ${isMorning() ? '' : `<h5>تخطيط فوق الخريطة</h5><div class="grow" style="--c:rgb(15,15,35)"><span class="gsw hatch"></span><span class="gic"></span><div><b>خطوط داكنة: خارج بيانات التدريب</b><small>التصنيف استقراء خارج نطاق الأرصاد التي دُرّب عليها النموذج؛ الثقة أقل.</small></div></div><div class="grow" style="--c:#fff"><span class="gsw hatch"></span><span class="gic"></span><div><b>خطوط بيضاء: دون حد دانجون</b><small>الاستطالة السطحية عند أفضل وقت أقل من 6.4°؛ أدنى رؤية بأداة في عينة عودة (2004)، لا حد استحالة فيزيائية.</small></div></div>`}</div>
     <p class="peeksub">${html(note)} تطبيق بحثي؛ لا تُعلن به أوائل الأشهر.</p>`;
   $('peek').querySelector('.modal').setAttribute('aria-label', 'دليل الألوان'); $('peek').hidden = false;
 }
 
 /* ---------- state ---------- */
 const CITIES = [['بغداد', 33.3152, 44.3661, 'Asia/Baghdad'], ['البصرة', 30.5085, 47.7804, 'Asia/Baghdad'], ['الموصل', 36.34, 43.13, 'Asia/Baghdad'], ['النجف', 31.996, 44.3148, 'Asia/Baghdad'], ['أربيل', 36.1911, 44.0092, 'Asia/Baghdad'], ['الشارقة', 25.3463, 55.4209, 'Asia/Dubai'], ['مكة المكرمة', 21.4225, 39.8262, 'Asia/Riyadh']];
-const S = { loc: { name: CITIES[0][0], lat: CITIES[0][1], lon: CITIES[0][2], tz: CITIES[0][3] }, mode:'evening', method:'four_ninths', engine:'auto', layer:'hybrid', date: '', date2: '', step: 2, sup: true, dan: false, page: '' };
-const save = () => { try { localStorage.setItem('sa_state193', JSON.stringify({ loc: S.loc, mode:S.mode, method:S.method, engine:S.engine, layer:S.layer, step: S.step, sup: S.sup, dan: S.dan })); } catch (e) {} };
-try { const current = localStorage.getItem('sa_state193'); const o = JSON.parse(current || localStorage.getItem('sa_state13') || '{}');
-  if (o.loc && Number.isFinite(o.loc.lat) && Math.abs(o.loc.lat)<=90 && Number.isFinite(o.loc.lon) && Math.abs(o.loc.lon)<=180 && typeof o.loc.name==='string') S.loc = o.loc; if (E.STEPS.includes(o.step)) S.step = o.step; if (current && ['hybrid','political','sat','relief'].includes(o.layer)) S.layer = o.layer;
-  if (['four_ninths','albaz'].includes(o.method)) S.method=o.method; if (['auto','de440','classic'].includes(o.engine)) S.engine=o.engine; if (['evening','morning'].includes(o.mode)) S.mode=o.mode; if (typeof o.sup === 'boolean') S.sup = o.sup; if (typeof o.dan === 'boolean') S.dan = o.dan; } catch (e) {}
+const S = { loc: { name: CITIES[0][0], lat: CITIES[0][1], lon: CITIES[0][2], tz: CITIES[0][3] }, mode:'evening', method:'four_ninths', engine:'auto', layer:'hybrid', date: '', date2: '', step: 2, sup: true, dan: true, page: '' };
+const save = () => { try { localStorage.setItem('sa_state194', JSON.stringify({ loc: S.loc, mode:S.mode, method:S.method, engine:S.engine, layer:S.layer, step: S.step, sup: S.sup, dan: S.dan })); } catch (e) {} };
+try { const current = localStorage.getItem('sa_state194'); const o = JSON.parse(current || localStorage.getItem('sa_state193') || localStorage.getItem('sa_state13') || '{}');
+  if (o.loc && Number.isFinite(o.loc.lat) && Math.abs(o.loc.lat)<=90 && Number.isFinite(o.loc.lon) && Math.abs(o.loc.lon)<=180 && typeof o.loc.name==='string') S.loc = o.loc; if (E.STEPS.includes(o.step)) S.step = o.step; if (['hybrid','political','sat','relief'].includes(o.layer)) S.layer = o.layer;
+  if (['four_ninths','albaz'].includes(o.method)) S.method=o.method; if (['auto','de440','classic'].includes(o.engine)) S.engine=o.engine; if (['evening','morning'].includes(o.mode)) S.mode=o.mode; if (typeof o.sup === 'boolean') S.sup = o.sup; if (current && typeof o.dan === 'boolean') S.dan = o.dan; } catch (e) {}
 const iso = ms => new Date(ms).toISOString().slice(0, 10), addDays = (d, n) => iso(Date.parse(d) + n * 864e5);
 /* two engines: JPL DE440 (⁦2008–2050⁩) and the classic analytical theory (Meeus 47 + VSOP87, ⁦1800–2200⁩).
    'auto' uses DE440 where it exists and the classic engine elsewhere. */
@@ -1253,7 +1265,7 @@ const imgCache = new Map();
    Such an image is refused here, so the layer falls back to the embedded standard image, with a one-time notice. */
 const clean = i => { try { const c = document.createElement('canvas'); c.width = c.height = 1; const f = c.getContext('2d'); f.drawImage(i, 0, 0, 1, 1); f.getImageData(0, 0, 1, 1); return true; } catch (e) { return false; } };
 let hdNoted = false;
-const hdNote = () => { if (hdNoted) return; hdNoted = true; setTimeout(() => toast('طبقات HD لا تعمل عند فتح index.html مباشرة من القرص. افتح SharjahAtlas_v1.9.3.html أو تطبيق أندرويد. تُعرض الآن الطبقة العادية.', 6000), 300); };
+const hdNote = () => { if (hdNoted) return; hdNoted = true; setTimeout(() => toast('طبقات HD لا تعمل عند فتح index.html مباشرة من القرص. افتح SharjahAtlas_v1.9.6_FINAL_TEXT_EDITION.html أو تطبيق أندرويد. تُعرض الآن الطبقة العادية.', 6000), 300); };
 const getImg = src => { if (!imgCache.has(src)) imgCache.set(src, load(src).then(i => { if (clean(i)) return i; const e = new Error('tainted image: ' + src.slice(0, 40)); e.tainted = true; throw e; })
   .catch(e => { if (e && e.tainted) hdNote(); else imgCache.delete(src); throw e; })); return imgCache.get(src); };
 let baseStd, globeStd, layerJob = 0, activeLayer = null, layerReady = Promise.resolve(), layerPending = false;
@@ -1339,7 +1351,7 @@ function paint() {
     for (let z = 0; z < nm; z++) F[z][k] = m ? Math.max(-1, Math.min(1, m[z])) : NaN;
     F[nm][k] = ok ? Math.min(3, g.moonAltSunrise ?? g.moonAltSunset) : ['MOON_BELOW_AT_SUNSET','MOON_BELOW_AT_SUNRISE'].includes(g.status) ? Math.max(-3, g.moonAltSunrise ?? g.moonAltSunset) : polar ? 1 : -3; F[nm + 1][k] = pre ? 1 : 0;
     F[nm + 4][k] = polar ? 1 : 0; F[nm + 5][k] = old ? 1 : 0;
-    F[nm + 2][k] = shown(g) && g.support === false ? 1 : 0; F[nm + 3][k] = shown(g) && g.arcl < 6.4 ? 1 : 0;
+    F[nm + 2][k] = shown(g) && g.support === false ? 1 : 0; F[nm + 3][k] = (obsRegime(g)==='BELOW_OPTICAL_REFERENCE' || (S.mode==='morning' && shown(g) && g.arcl < OBS.optical)) ? 1 : 0;
   });
   for (let z = 0; z < nm; z++) { // extend margins into gated cells (display only) for smooth contours
     for (let pass = 0; pass < 2; pass++) { const src = F[z].slice();
@@ -1355,17 +1367,17 @@ function paint() {
       let c = 0;
       if(isDawn()){
         const near=cells[(j+(v>=.5?1:0))*nx+i+(u>=.5?1:0)];
-        if(near.status!=='PASS') c=POLAR.includes(near.status)?-3:-1;
+        if(near.status!=='PASS') c=geometricGate(near)?-1:-3;
         else if(near.afterConjunction)c=-2;else if(near.notCrescent)c=-4;
         else {const four=[cells[k],cells[k+1],cells[k+nx],cells[k+nx+1]];
           const h4=four.map(g=>g.moonAlt);const h=four.every(shown)&&h4.every(Number.isFinite)?(h4[0]*(1-u)+h4[1]*u)*(1-v)+(h4[2]*(1-u)+h4[3]*u)*v:near.moonAlt;
           c=h>0?6:5;}
-      } else if (at(F[nm + 4]) > .5) c = -3; else if (at(F[nm]) <= 0) c = -1; else if (at(F[nm + 1]) > .5) c = -2; else if (at(F[nm + 5]) > .5) c = -4; else for (let z = 0; z < nm; z++) if (at(F[z]) >= 0) c = z + 1;
+      } else if (at(F[nm + 4]) > .5) c = -3; else if (at(F[nm]) <= 0) { const near=cells[(j+(v>=.5?1:0))*nx+i+(u>=.5?1:0)]; c=(near.status==='PASS'||geometricGate(near))?-1:-3; } else if (at(F[nm + 1]) > .5) c = -2; else if (at(F[nm + 5]) > .5) c = -4; else for (let z = 0; z < nm; z++) if (at(F[z]) >= 0) c = z + 1;
       cls[p] = c; if (c >= 0) { if (sSup) sup[p] = at(F[nm + 2]) > .5; if (S.dan) dan[p] = at(F[nm + 3]) > .5; } } }
   // HD canvas: lines and hatching keep their on-screen size; over imagery the zones are lighter so the ground stays visible
   const kx = W / 1872, imagery = activeLayer !== 'political', alpha = imagery ? 150 : 188;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = y * W + x, c = cls[p];
-    let col = c === -1 ? COL.NONE : c === -2 ? COL.PRE : c === -3 ? COL.POLAR : c === -4 ? COL.OLD : c === 6 ? COL.DAWN : c === 5 ? COL.DAWN_LOW : c === 0 ? COL.E : COL[ZONES[c - 1]], a = alpha;
+    let col = c === -1 ? COL.IMP : c === -2 ? COL.PRE : c === -3 ? COL.POLAR : c === -4 ? COL.OLD : c === 6 ? COL.DAWN : c === 5 ? COL.DAWN_LOW : c === 0 ? COL.E : COL[ZONES[c - 1]], a = c === 0 ? 0 : alpha;
     if (sup[p] && ((x + y) / kx | 0) % 12 < 3) { col = [15, 15, 35]; a = 150; }
     if (dan[p] && ((x - y + 10000) / kx | 0) % 12 < 2) { col = [255, 255, 255]; a = 200; }
     if (c >= 0 && ((x + 1 < W && cls[p + 1] >= 0 && cls[p + 1] !== c) || (y + 1 < H && cls[p + W] >= 0 && cls[p + W] !== c)
@@ -1380,17 +1392,17 @@ function paint() {
 function legendItems() {
   const has = c => gridFits() && !!grid.cls && grid.cls.includes(c);
   return (isDawn()?['DAWN','DAWN_LOW']:['A', 'B', 'C', 'D', 'E']).map(z => [z, COL[z], !isMorning() && SHORT[z] || labelFor(z)]).concat(
-    has(-1) ? [['', COL.NONE, isMorning()?(isDawn()?'القمر تحت الأفق عند الشروق':'لا نافذة رصد صباحية'):'القمر يغرب قبل الشمس']] : [], has(-2) ? [['', COL.PRE, isMorning()?'بعد الاقتران':'قبل الاقتران']] : [], has(-4) ? [['', COL.OLD, isMorning()?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر']] : [],
-    has(-3) ? [['', COL.POLAR, 'لا حدث أفقي أو نافذة مكث قابلة للحساب']] : [], S.sup && !isMorning() ? [['', [15, 15, 35], 'تخطيط داكن: خارج البيانات']] : [], S.dan ? [['', [255, 255, 255], 'تخطيط أبيض: دون دانجون']] : []);
+    has(-1) ? [['⊘', COL.IMP, isMorning()?(isDawn()?'القمر تحت الأفق عند الشروق':'لا نافذة رصد صباحية'):'القمر يغرب قبل الشمس']] : [], has(-2) ? [['⊘', COL.PRE, isMorning()?'بعد الاقتران':'قبل الاقتران']] : [], has(-4) ? [['', COL.OLD, isMorning()?'خارج نافذة الهلال المتناقص':'ليس هلال بداية شهر']] : [],
+    has(-3) ? [['', COL.POLAR, 'لا حدث أفقي أو نافذة مكث قابلة للحساب']] : [], S.sup && !isMorning() ? [['', [15, 15, 35], 'تخطيط داكن: خارج البيانات']] : [], S.dan ? [['', [255, 255, 255], 'تخطيط أبيض: دون مرجع دانجون 6.4°']] : []);
 }
-function legend() { const h = legendItems().map(([z, c, n]) => `<span><i style="background:${rgb(c)}"></i>${z ? z + ' ' : ''}${ZONE_ICON[z] && !isDawn() ? gicon(ZONE_ICON[z]) : ''}${n}</span>`).join('') + '<button class="guidebtn" data-guide>ما معنى الألوان؟</button>'; $('legend').innerHTML = h; $('legend3').innerHTML = h; }
+function legend() { const h = legendItems().map(([z, c, n]) => `<span><i style="${z==='E'?'background:transparent;border:1px dashed #aab3c0':'background:'+rgb(c)}"></i>${z ? z + ' ' : ''}${ZONE_ICON[z] && !isDawn() ? gicon(ZONE_ICON[z]) : ''}${n}</span>`).join('') + '<button class="guidebtn" data-guide>ما معنى الألوان؟</button>'; $('legend').innerHTML = h; $('legend3').innerHTML = h; }
 function exportCanvas(src) { // self-describing image: title and legend are part of the saved copy
   const w = src.width, fs = Math.max(15, Math.min(48, w / 40)), ls = Math.max(13, Math.min(36, w / 52)), rh = ls * 1.7, top = fs * 2, m = document.createElement('canvas').getContext('2d'); m.font = `bold ${ls}px sans-serif`;
-  const rows = [[]]; let used = 14; for (const it of legendItems()) { const t = (it[0] ? it[0] + ' ' : '') + it[2], tw = m.measureText(t).width + ls * 2.4; if (used + tw > w && rows[rows.length - 1].length) { rows.push([]); used = 14; } rows[rows.length - 1].push([t, it[1], tw]); used += tw; }
+  const rows = [[]]; let used = 14; for (const it of legendItems()) { const t = (it[0] ? it[0] + ' ' : '') + it[2], tw = m.measureText(t).width + ls * 2.4; if (used + tw > w && rows[rows.length - 1].length) { rows.push([]); used = 14; } rows[rows.length - 1].push([t, it[1], tw, it[0]]); used += tw; }
   const c = document.createElement('canvas'); c.width = w; c.height = Math.ceil(src.height + top + rows.length * rh + rh + 12); const f = c.getContext('2d');
   f.fillStyle = '#07111f'; f.fillRect(0, 0, c.width, c.height); f.drawImage(src, 0, top);
   f.direction = 'rtl'; f.textAlign = 'right'; f.fillStyle = '#ffe7a6'; f.font = `bold ${fs}px sans-serif`; f.fillText(`أطلس الشارقة الذكي · \u2067معيار ${NAME}\u2069 · \u2066${S.date}\u2069 · ${modeTitle()} · \u2066${EN_SHORT[engOf()]}\u2069`, w - 14, top - fs * .55, w - 28);
-  f.font = `bold ${ls}px sans-serif`; rows.forEach((row, r) => { let x = w - 14; const y = src.height + top + 4 + r * rh + ls; for (const [t, col, tw] of row) { f.fillStyle = rgb(col); f.fillRect(x - ls, y - ls * .85, ls, ls); f.fillStyle = '#fff'; f.fillText(t, x - ls * 1.35, y); x -= tw; } });
+  f.font = `bold ${ls}px sans-serif`; rows.forEach((row, r) => { let x = w - 14; const y = src.height + top + 4 + r * rh + ls; for (const [t, col, tw, z] of row) { if(z==='E'){f.strokeStyle='#aab3c0';f.strokeRect(x-ls,y-ls*.85,ls,ls);}else{f.fillStyle=rgb(col); f.fillRect(x - ls, y - ls * .85, ls, ls);} f.fillStyle = '#fff'; f.fillText(t, x - ls * 1.35, y); x -= tw; } });
   f.fillStyle='#c2d2e6';f.font=`${ls}px sans-serif`;f.fillText('استيفاء مكاني — الحساب المباشر مرجع قرب الحدود · تاريخ شمسي متوسط | '+layerName(),w-14,c.height-8,w-28);
   return c;
 }
@@ -1432,7 +1444,7 @@ function pick(lat, lon) {
   const entries = [[isDawn()?'نوع التقييم':'V (R19) °',isDawn()?'هندسي':fx(g.V,4)],['ARCV °',fx(g.arcv,4)],['W ′',fx(g.w,4)],['Lag · دقيقة',fx(g.lag,2)],['Elong °',fx(g.arcl,4)],['DAZ ° (مطلق)',fx(Math.abs(g.daz),4)],['Moon Alt °',fx(g.moonAlt,4)],['Sun Alt °',fx(g.sunAlt,4)],['الإضاءة %',fx(g.illum,3)],[timeLabel(),fmtTime(g.tb,true)]];
   const m=shown(g)&&!isDawn()?margins(g):[], nearest=m.length&&m.every(Number.isFinite)?m.reduce((a,x,i)=>Math.abs(x)<Math.abs(m[a])?i:a,0):null;
   const boundary=isDawn()&&shown(g)?`ارتفاع مركز القمر عن الأفق الهندسي: ${fx(g.moonAlt,4)}°؛ ليس حكم رؤية.`:nearest===null?'لا يوجد هامش تصنيف صالح لهذه الحالة.':`أقرب حد وفق هامش log(P/P₀): ${ZONES[nearest]} · ${fx(m[nearest],4)} (بلا وحدة؛ ليس مسافة جغرافية).`;
-  $('peekBody').innerHTML = `<div class="peekhead"><div><h3><span style="color:${rgb(v.c)}">${v.z}</span> — ${html(v.t)}</h3><small dir="ltr">${fx(S.loc.lat,4)}°, ${fx(S.loc.lon,4)}°</small></div><button class="iconbtn" data-peekclose aria-label="إغلاق">✕</button></div><p class="peeksub">${html(modeTitle())} · ${S.date} · الزمن الشمسي المتوسط · ${EN_SHORT[engOf()]}</p><div class="peekstats">${entries.map(([k,x])=>`<div><small>${html(k)}</small><b dir="ltr">${html(x)}</b></div>`).join('')}</div><div class="peekboundary">${html(boundary)}</div><p class="peeksub">حساب مباشر عند الإحداثيات؛ قد يختلف عن لون الشبكة المستوفى قرب الحدود. ${isDawn()?'اختبار هندسي فقط.':isMorning()?'استقراء صباحي غير معاير.':g.support===false?'خارج دعم بيانات التدريب.':'نتيجة بحثية لا تثبت الرؤية.'}</p><div class="peekactions"><button data-go="point">التحليل الكامل</button><button data-go="report">التقرير</button></div>`; $('peek').querySelector('.modal').setAttribute('aria-label', 'تحليل نقطة الخريطة'); $('peek').hidden = false; $('peek').querySelector('[data-peekclose]').focus();
+  $('peekBody').innerHTML = `<div class="peekhead"><div><h3><span style="color:${rgb(v.c)}">${v.z}</span> — ${html(v.t)}</h3><small dir="ltr">${fx(S.loc.lat,4)}°, ${fx(S.loc.lon,4)}°</small></div><button class="iconbtn" data-peekclose aria-label="إغلاق">✕</button></div><p class="peeksub">${html(modeTitle())} · ${S.date} · الزمن الشمسي المتوسط · ${EN_SHORT[engOf()]}</p><div class="peekstats">${entries.map(([k,x])=>`<div><small>${html(k)}</small><b dir="ltr">${html(x)}</b></div>`).join('')}</div><div class="peekboundary">${html(boundary)}</div>${obsBadge(g)}<p class="peeksub">حساب مباشر عند الإحداثيات؛ قد يختلف عن لون الشبكة المستوفى قرب الحدود. ${isDawn()?'اختبار هندسي فقط.':isMorning()?'استقراء صباحي غير معاير.':g.support===false?'خارج دعم بيانات التدريب.':'نتيجة بحثية لا تثبت الرؤية.'}</p><div class="peekactions"><button data-go="point">التحليل الكامل</button><button data-go="report">التقرير</button></div>`; $('peek').querySelector('.modal').setAttribute('aria-label', 'تحليل نقطة الخريطة'); $('peek').hidden = false; $('peek').querySelector('[data-peekclose]').focus();
 }
 
 /* ---------- 3D globe ---------- */
@@ -1495,7 +1507,7 @@ function spinLoop() { if (!G.spin || S.page !== 'globe' || document.hidden) { sp
 /* ---------- result widgets ---------- */
 const verdictCard = (v, sub, extra = '') => `<div class="verdict" style="--c:${rgb(v.c)}"><div class="letter">${v.z}</div><div><small>${html(sub)}</small><b>${v.t}</b>${extra}</div></div>`;
 const ring = (p, label, color) => { const C = 2 * Math.PI * 45; return `<div class="ring"><svg viewBox="0 0 112 112" role="img" aria-label="${label} ${html(pct(p))}"><circle cx="56" cy="56" r="45" stroke="#1d3354"/><circle cx="56" cy="56" r="45" stroke="${color}" stroke-dasharray="${(C * p).toFixed(1)} ${C}" transform="rotate(-90 56 56)" opacity="${p > .004 ? 1 : 0}"/><text x="56" y="64" text-anchor="middle" direction="ltr">${html(pct(p))}</text></svg><span>${label}</span></div>`; };
-const rings = g => `<div class="rings">${ring(g.pAny, isMorning()?'مؤشر الأداة أو العين':'بالأداة أو العين', '#35a8ff')}${ring(g.pEye, isMorning()?'مؤشر العين':'بالعين المجردة', '#30d158')}</div>`;
+const rings = g => `<div class="rings">${ring(g.pAny, isMorning()?'مؤشر صباحي بأي وسيلة':'مؤشر R19 بأي وسيلة', '#35a8ff')}${ring(g.pEye, isMorning()?'مؤشر صباحي للعين المجردة':'مؤشر R19 للعين المجردة', '#30d158')}</div>`;
 const stat = (v, n) => `<div class="stat"><b>${v}</b><span>${n}</span></div>`;
 const item = (n, v) => `<div class="item"><b>${n}</b><time>${html(v)}</time></div>`;
 function skyDiagram(g) { // moon relative to the sun at best time; looking west, north to the right
@@ -1510,9 +1522,9 @@ function skyDiagram(g) { // moon relative to the sun at best time; looking west,
 
 ACTIONS.point = () => {
   const g = analyse(), v = verdictOf(g), pass = g.status === 'PASS', ok = shown(g);
-  const warns = ok ? (g.danjon ? '<span class="warn">دون حد دانجون</span>' : '') + (g.support === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') + (g.sunsetBeforeConjunction ? '<span class="warn">الغروب قبل الاقتران؛ التصنيف عند أفضل وقت</span>' : '') : '';
+  const warns = ok ? (obsBadge(g) || (isMorning() && g.danjon ? '<span class="warn">دون حد دانجون (6.4°)</span>' : '')) + (g.support === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') + (g.sunsetBeforeConjunction ? '<span class="warn">الغروب قبل الاقتران؛ التصنيف عند أفضل وقت</span>' : '') : '';
   const meaning = ok && MEANS[g.zone] ? `<small class="vmean">${ZONE_ICON[g.zone] ? gicon(ZONE_ICON[g.zone]) : ''}${html(meansFor(g))} <button class="guidebtn" data-guide>دليل الألوان</button></small>` : '<small class="vmean"><button class="guidebtn" data-guide>دليل الألوان</button></small>';
-  $('pointOut').innerHTML = verdictCard(v, modeTitle() + ' · ' + S.loc.name, meaning + warns) +(ok && !isDawn() ? rings(g) : '') +
+  $('pointOut').innerHTML = verdictCard(v, modeTitle() + ' · ' + S.loc.name, meaning + warns) +(ok && !isDawn() ? (obsLimited(g,'pEye') ? `<div class="card"><p class="note">${html(obsText(g))}</p>${obsLimited(g,'pAny')?'':`<div class="rings">${ring(g.pAny,'مؤشر R19 بأي وسيلة','#35a8ff')}</div>`}</div>${rawResearch(g)}` : rings(g)) : '') +
     (pass ? `<div class="card flush">${skyDiagram(g)}</div><div class="stats">${stat(fx(g.arcv) + '°', 'قوس الرؤية')}${stat(fx(g.w, 3) + '′', 'عرض الهلال')}${stat(fx(g.arcl) + '°', 'الاستطالة')}${stat(fx(g.lag, 0) + ' min', 'المكث')}${stat(fx(ageValue(g), 1) + ' h', ageName())}${stat(fx(g.daz, 1) + '°', 'فرق السمت')}</div>` : '') +
     `<div class="list">${item('الاقتران', fmtTime(g.tconj, true))}${item(sunName()+' الهندسي', fmtTime(sunEvent(g), true)) + item(sunName()+' الظاهري التقريبي', fmtTime(apparentEvent(g), true))}${pass ? item(timeLabel(), fmtTime(g.tb)) + item(moonName(), fmtTime(moonEvent(g))) : ''}${item('الإحداثيات', S.loc.lat.toFixed(3) + ', ' + S.loc.lon.toFixed(3))}${item('المنطقة الزمنية', zoneLabel())}${item('المحرك الفلكي', EN[engOf()])}</div>` +
     (inDE(S.date) ? engineTable(engOf() === 'de440' ? g : analyse(S.date, S.loc, 'de440'), engOf() === 'classic' ? g : analyse(S.date, S.loc, 'classic'))
@@ -1529,7 +1541,7 @@ function engineTable(a, b) {
   const row = (name, f, show, diff) => { const x = f(a), y = f(b), ok = Number.isFinite(x) && Number.isFinite(y); return `<tr><td>${name}</td><td class="val" dir="ltr">${show(x)}</td><td class="val" dir="ltr">${show(y)}</td><td class="val" dir="ltr">${ok ? diff(x, y) : '—'}</td></tr>`; };
   const T = (n, f) => row(n, f, fmtSec, (x, y) => sign(y - x, 1) + ' s');
   const deg = (n, f) => row(n, f, x => fx(x, 4) + '°', (x, y) => sign((y - x) * 3600, 2) + '″');
-  const pc = (n, k) => row(n, g => shown(g) && !isDawn() ? 100 * g[k] : NaN, x => Number.isFinite(x) ? zsafe(x, 2).toFixed(2) + '%' : '—%', (x, y) => sign(y - x, 3) + ' pt');
+  const pc = (n, k) => row(n, g => shown(g) && !isDawn() && !obsLimited(g,k) ? 100 * g[k] : NaN, x => Number.isFinite(x) ? zsafe(x, 2).toFixed(2) + '%' : '—%', (x, y) => sign(y - x, 3) + ' pt');
   const va = verdictOf(a), vb = verdictOf(b);
   return `<div class="card"><h4>مقارنة المحركين<small>${html(S.loc.name)} · ${S.date}</small></h4><div class="tablewrap"><table class="etable"><thead><tr><th></th><th>DE440</th><th>التقليدي</th><th>الفرق</th></tr></thead><tbody>
   <tr><td>النتيجة</td><td class="val"><span class="tag" style="--c:${rgb(va.c)}">${va.z}</span></td><td class="val"><span class="tag" style="--c:${rgb(vb.c)}">${vb.z}</span></td><td class="val">${va.z === vb.z && a.status === b.status ? 'متطابقة' : '<b class="warnc">مختلفة</b>'}</td></tr>
@@ -1537,8 +1549,8 @@ function engineTable(a, b) {
   ${row('المكث', g => g.lag, x => fx(x, 2) + ' min', (x, y) => sign((y - x) * 60, 2) + ' s')}
   ${deg('قوس الرؤية ARCV', g => g.arcv)}${deg('الاستطالة', g => g.arcl)}${deg('ارتفاع القمر', g => g.moonAlt)}
   ${row('عرض الهلال W', g => g.w, x => fx(x, 4) + '′', (x, y) => sign((y - x) / x * 100, 3) + '%')}
-  ${isDawn() ? '' : pc(isMorning() ? 'المؤشر العام' : 'أي رؤية', 'pAny') + pc(isMorning() ? 'مؤشر العين' : 'العين المجردة', 'pEye')}
-  </tbody></table></div><p class="note">الحسابان يشتركان في كل ما بعد مواضع الشمس والقمر: الزمن، والمبادرة والترنح، وموقع الراصد، والغروب، وR19. فالفرق هنا فرق نظرية الأفلاك وحدها.</p></div>`;
+  ${isDawn() ? '' : pc(isMorning() ? 'مؤشر صباحي بأي وسيلة' : 'مؤشر R19 بأي وسيلة', 'pAny') + pc(isMorning() ? 'مؤشر صباحي للعين المجردة' : 'مؤشر R19 للعين المجردة', 'pEye')}
+  </tbody></table></div>${[a,b].map((g,i)=>obsLimited(g,'pEye')?`<div><b>${i?'Meeus + VSOP87':'DE440'}</b>${rawResearch(g)}</div>`:'').join('')}<p class="note">الحسابان يشتركان في كل ما بعد مواضع الشمس والقمر: الزمن، والمبادرة والترنح، وموقع الراصد، والغروب، وR19. فالفرق هنا فرق نظرية الأفلاك وحدها.</p></div>`;
 }
 const sepArcsec = (a, b) => { const c = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; return Math.atan2(Math.hypot(...c), a[0]*b[0]+a[1]*b[1]+a[2]*b[2]) * 206264.806; };
 const ENGINE_REF = 'تحقق ثابت على ⁦2008–2050⁩ (tests/classic_engine_v19.js): القمر 2.9″ في المتوسط (RMS) و15″ أقصى؛ الشمس 0.19″ و0.51″؛ الاقتران ضمن 17 ثانية في 527 شهراً؛ 7056 حالة عواصم (مساء وفجر بالطريقتين) بالحالة نفسها كلها، والفئة نفسها في 7054 منها؛ وخريطتان بدقة 2° متطابقتان خلية بخلية. ومقابل JPL Horizons: القمر ضمن 3.6″.';
@@ -1595,7 +1607,7 @@ ACTIONS.countries = async () => {
   if (!cache.has(key)) {
     $('countryList').innerHTML = '<div class="item"><small>جارٍ الحساب…</small></div>';
     const out = []; let last = performance.now();
-    for (const c of SN_CAPITALS) { const g=E.calculate(date,c[2],c[3],{timeZone:c[4],tol:.002,mode,method,engine}); out.push({...verdictOf(g), outside:shown(g)&&g.support===false}); if (performance.now() - last > 12) { await new Promise(r => setTimeout(r)); last = performance.now(); if (id !== countryJob) return; } }
+    for (const c of SN_CAPITALS) { const g=E.calculate(date,c[2],c[3],{timeZone:c[4],tol:.002,mode,method,engine}); out.push({...verdictOf(g), outside:shown(g)&&g.support===false, obs:obsText(g)}); if (performance.now() - last > 12) { await new Promise(r => setTimeout(r)); last = performance.now(); if (id !== countryJob) return; } }
     cache.set(key, out);
   }
   renderCountries();
@@ -1605,7 +1617,7 @@ function renderCountries() {
   const norm = s => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase().trim(), q = norm($('search').value);
   $('classFilter').innerHTML = ['', 'A', 'B', 'C', 'D', 'E', '—'].map(z => `<button data-f="${z}" aria-pressed="${filter === z}">${z || 'الكل'} <small>${z ? res.filter(v => v.z === z).length : res.length}</small></button>`).join('');
   const rows = SN_CAPITALS.map((c, i) => [c, i, res[i]]).filter(([c, , v]) => (!filter || v.z === filter) && (!q || norm(c[0] + ' ' + c[1]).includes(q)));
-  $('countryList').innerHTML = rows.map(([c, i, v]) => `<button class="item" data-cap="${i}"><div><b>${html(c[0])}</b><small>${html(c[1])} · ${v.t}${v.outside ? ' · خارج البيانات' : ''}</small></div><span class="tag" style="--c:${rgb(v.c)}">${v.z}</span></button>`).join('') || '<div class="item"><small>لا توجد نتائج</small></div>';
+  $('countryList').innerHTML = rows.map(([c, i, v]) => `<button class="item" data-cap="${i}"><div><b>${html(c[0])}</b><small>${html(c[1])} · ${v.t}${v.outside ? ' · خارج البيانات' : ''}${v.obs?' · '+html(v.obs):''}</small></div><span class="tag" style="--c:${rgb(v.c)}">${v.z}</span></button>`).join('') || '<div class="item"><small>لا توجد نتائج</small></div>';
 }
 $('search').oninput = renderCountries;
 
@@ -1613,10 +1625,10 @@ $('search').oninput = renderCountries;
 ACTIONS.compare = () => {
   const a = analyse(S.date), b = analyse(S.date2);
   const row = (n, f, d = 2) => { const x = f(a), y = f(b), df = y - x; return `<tr><td>${n}</td><td class="val">${fx(x, d)}</td><td class="val">${fx(y, d)}</td><td class="val ${df > 0 ? 'up' : df < 0 ? 'down' : ''}">${Number.isFinite(df) ? (df > 0 ? '+' : '') + df.toFixed(d) : '—'}</td></tr>`; };
-  const P = (g, k) => shown(g) && !isDawn() ? zsafe(100 * g[k], 1) : NaN;
-  $('compareOut').innerHTML = `<div class="rings">${[[S.date, a], [S.date2, b]].map(([d, g]) => { const v = verdictOf(g); return `<div class="ring"><span dir="ltr">${d}</span><div class="letter" style="--c:${rgb(v.c)};margin:8px auto">${v.z}</div><span>${v.t}${shown(g)&&g.support===false?' · خارج البيانات':''}</span></div>`; }).join('')}</div>
+  const P = (g, k) => shown(g) && !isDawn() && !obsLimited(g,k) ? zsafe(100 * g[k], 1) : NaN;
+  $('compareOut').innerHTML = `<div class="rings">${[[S.date, a], [S.date2, b]].map(([d, g]) => { const v = verdictOf(g); return `<div class="ring"><span dir="ltr">${d}</span><div class="letter" style="--c:${rgb(v.c)};margin:8px auto">${v.z}</div><span>${v.t}${obsText(g)?' · '+html(obsText(g)):''}${shown(g)&&g.support===false?' · خارج البيانات':''}</span></div>`; }).join('')}</div>
   <div class="card"><table><thead><tr><th></th><th dir="ltr">${S.date.slice(5)}</th><th dir="ltr">${S.date2.slice(5)}</th><th>الفرق</th></tr></thead><tbody>
-  ${row(isMorning()?'مؤشر عام %':'أي رؤية %', g => P(g, 'pAny'), 1)}${row(isMorning()?'مؤشر العين %':'العين %', g => P(g, 'pEye'), 1)}${row('قوس الرؤية °', g => g.arcv)}${row('العرض ′', g => g.w, 3)}${row('الاستطالة °', g => g.arcl)}${row('المكث (د)', g => g.lag, 0)}${row(ageName()+' (سا)', ageValue, 1)}</tbody></table></div>`;
+  ${row(isMorning()?'مؤشر صباحي بأي وسيلة %':'مؤشر R19 بأي وسيلة %', g => P(g, 'pAny'), 1)}${row(isMorning()?'مؤشر صباحي للعين المجردة %':'مؤشر R19 للعين المجردة %', g => P(g, 'pEye'), 1)}${row('قوس الرؤية °', g => g.arcv)}${row('العرض ′', g => g.w, 3)}${row('الاستطالة °', g => g.arcl)}${row('المكث (د)', g => g.lag, 0)}${row(ageName()+' (سا)', ageValue, 1)}</tbody></table></div>${[a,b].map((g,i)=>obsLimited(g,'pEye')?`<div class="card"><b>${i?S.date2:S.date}</b>${rawResearch(g)}</div>`:'').join('')}`;
 };
 
 /* ---------- sunset line: altitudes against time ---------- */
@@ -1650,7 +1662,7 @@ function lab() {
   let gl = ''; for (let a = 0; a <= 20; a += 5) gl += `<line x1="34" x2="350" y1="${Y(a)}" y2="${Y(a)}" stroke="#ffffff18" stroke-width="1"/><text x="28" y="${Y(a) + 4}" text-anchor="end">${a}°</text>`;
   for (const q of [.2, .5, .8, 1.1, 1.4]) gl += `<text x="${X(q)}" y="224" text-anchor="middle">${q}′</text>`;
   $('labOut').innerHTML = verdictCard({ z, c: COL[z], t: labelR19(z, r) }, NAME, inside === false ? '<span class="warn">خارج بيانات التدريب</span>' : '') +
-    `<div class="rings">${ring(r.pAny, 'بالأداة أو العين', '#35a8ff')}${ring(r.pEye, 'بالعين المجردة', '#30d158')}</div>
+    `<div class="rings">${ring(r.pAny, 'مؤشر R19 بأي وسيلة', '#35a8ff')}${ring(r.pEye, 'مؤشر R19 للعين المجردة', '#30d158')}</div>
     <div class="card"><svg class="chart" viewBox="0 0 360 232" role="img" aria-label="حدود الرؤية"><clipPath id="cl"><rect x="34" y="14" width="316" height="192"/></clipPath>${gl}${ZONES.map((n, k) => curve(border(k), rgb(COL[n]))).join('')}<circle cx="${X(w)}" cy="${Y(A)}" r="7" fill="#fff" stroke="#1b6dff" stroke-width="3"/></svg>
     <div class="legend">${[...ZONES].reverse().map(n => `<span><i style="background:${rgb(COL[n])}"></i>حد ${n}</span>`).join('')}</div></div>`;
 }
@@ -1666,7 +1678,7 @@ ACTIONS.report = async () => {
  const id=++reportJob,g=analyse(),v=verdictOf(g),ok=shown(g),mode=modeTitle();
  const result=`${v.z} — ${v.t}`;
  const assessment=ok?`نتيجة ${S.loc.name}: ${result}. ${isDawn()?'موقع هندسي فقط، وليس حكمًا بالرؤية.':isMorning()?'مؤشرات استقرائية غير معايرة صباحيًا.':g.support===false?'خارج دعم التدريب؛ يلزم الحذر.':'تصنيف بحثي لا يثبت الرؤية.'}`:`نتيجة ${S.loc.name}: ${result}. لا يصح إصدار درجة رؤية لهذه الحالة.`;
- $('sheet').innerHTML=`<header class="rhead"><div><b>☾ SHARJAH ATLAS</b><small>Professional Report</small></div><div><h3>تقرير فلكي احترافي لرؤية الهلال</h3><p>Professional Crescent Visibility Report</p><small>${html(S.loc.name)} · ${html(mode)}</small></div><div><b>إعداد وتصميم</b><small>الفيزيائي عمر الباز</small><small>${EN_SHORT[engOf()]} · R19 · v1.9.3</small></div></header><div class="rthree">${reportBox('بيانات التقرير | Report Info',reportTable([['تاريخ الإصدار',today()],['تاريخ الحالة',S.date],['اليوم',dateText(S.date,{weekday:'long'})],['نوع الرصد',isMorning()?'صباحي':'مسائي'],['المحرك الفلكي',engOf()==='de440'?'JPL DE440 (float32) · UT1≈UTC':'Meeus 47 + VSOP87 · ΔT: IERS/Espenak–Meeus']]))}${reportBox('بيانات الموقع | Site Information',reportTable([['الموقع',S.loc.name],['خط العرض',fx(S.loc.lat,4)+'°'],['خط الطول',fx(S.loc.lon,4)+'°'],['النظام','WGS84'],['أساس التاريخ',S.loc.tz?'مدني محلي':'شمسي متوسط'],['توقيت العرض',zoneLabel()]]))}${reportBox('بيانات الاقتران | Conjunction',reportTable([['المركزي UTC',utcFull(g.tconj)],['المركزي محلي',localFull(g.tconj)],['الاقتران السطحي','غير محسوب في R19'],[ageName()+' (ساعة)',fx(ageValue(g),2)]]))}</div><div class="rmain">${reportBox('خريطة رؤية الهلال | Visibility Map','<div id="repMap"></div><p class="rmapnote">تاريخ شمسي متوسط لكل خط طول · النطاق ±80° · شبكة '+S.step+'° · نقطة الموقع بالتوقيت المحدد في التقرير. الألوان مستوفاة مكانيًا وقد تختلف قرب الحدود عن الحساب المباشر؛ الحكم الرقمي للموقع هو المرجع.</p>','rmap')}${reportBox('تفاصيل الهلال | Parameters',reportTable([[sunName()+' UTC',utcFull(sunEvent(g))],[sunName()+' محلي',localFull(sunEvent(g))],[moonName()+' UTC',utcFull(moonEvent(g))],[moonName()+' محلي',localFull(moonEvent(g))],['المكث (دقيقة)',fx(g.lag,2)],[timeLabel()+' محلي',localFull(g.tb)],['الإضاءة %',fx(g.illum,3)],['ارتفاع القمر °',fx(g.moonAlt,4)],['ارتفاع الشمس °',fx(g.sunAlt,4)],['ARCL °',fx(g.arcl,4)],['ARCV °',fx(g.arcv,4)],['DAZ ° (مطلق)',fx(Math.abs(g.daz),4)],['W ′',fx(g.w,4)],[isDawn()?'نوع التقييم':'V R19 °',isDawn()?'هندسي':fx(g.V,4)],['مؤشر عام',ok&&!isDawn()?pct(g.pAny):'—'],['مؤشر العين',ok&&!isDawn()?pct(g.pEye):'—']])+`<div class="rverdict" style="border-color:${rgb(v.c)}"><b style="color:${rgb(v.c)}">${html(result)}</b></div>`,'rparams')}</div>${reportBox('الخلاصة المهنية | Professional Assessment',`<p>${html(assessment)}</p><p class="rcaution">نتائج بحثية لا تعتمد لإثبات الرؤية أو إعلان أوائل الأشهر. ${isDawn()?'الارتفاع الموجب لا يثبت الرؤية.':isMorning()?'المعاملات الصباحية غير معايرة رصديًا.':''}</p>`)}<div class="rthree">${reportBox('إعدادات الخريطة | Map Settings',reportTable([['دقة الشبكة',S.step+'°'],['نطاق العرض','±80°'],['الخلفية',layerName()],['النمط',isDawn()?'ارتفاع القمر + بوابات أقرب عقدة':'استيفاء حدود R19']]))}${reportBox('ملاحظات | Scientific Notes',reportTable([['المعيار',isDawn()?'ALBAZ −4° (Geometry)':'Sharjah R19'],['وقت التقييم',methodTitle()],['الأفق','هندسي؛ بلا انكسار'],['التحقق الرصدي','غير مثبت باستقلالية']]))}${reportBox('سبب الحكم | Decision Reason',`<p>${html(result)} · ARCV=${fx(g.arcv,3)}° · W=${fx(g.w,4)}′. ${isDawn()?'هندسي فقط.':isMorning()?'استقراء غير معاير.':g.support===false?'خارج دعم التدريب.':''}</p>`)}</div><footer>أطلس الشارقة الذكي · IQ200 ALFA SCIENTIFIC · الفيزيائي عمر الباز · إصدار 1.9.3 بحثي</footer>`;
+ $('sheet').innerHTML=`<header class="rhead"><div><b>☾ SHARJAH ATLAS</b><small>Professional Report</small></div><div><h3>تقرير فلكي احترافي لرؤية الهلال</h3><p>Professional Crescent Visibility Report</p><small>${html(S.loc.name)} · ${html(mode)}</small></div><div><b>إعداد وتصميم</b><small>الفيزيائي عمر الباز</small><small>${EN_SHORT[engOf()]} · R19 · v1.9.6</small></div></header><div class="rthree">${reportBox('بيانات التقرير | Report Info',reportTable([['تاريخ الإصدار',today()],['تاريخ الحالة',S.date],['اليوم',dateText(S.date,{weekday:'long'})],['نوع الرصد',isMorning()?'صباحي':'مسائي'],['المحرك الفلكي',engOf()==='de440'?'JPL DE440 (float32) · UT1≈UTC':'Meeus 47 + VSOP87 · ΔT: IERS/Espenak–Meeus']]))}${reportBox('بيانات الموقع | Site Information',reportTable([['الموقع',S.loc.name],['خط العرض',fx(S.loc.lat,4)+'°'],['خط الطول',fx(S.loc.lon,4)+'°'],['النظام','WGS84'],['أساس التاريخ',S.loc.tz?'مدني محلي':'شمسي متوسط'],['توقيت العرض',zoneLabel()]]))}${reportBox('بيانات الاقتران | Conjunction',reportTable([['المركزي UTC',utcFull(g.tconj)],['المركزي محلي',localFull(g.tconj)],['الاقتران السطحي','غير محسوب في R19'],[ageName()+' (ساعة)',fx(ageValue(g),2)]]))}</div><div class="rmain">${reportBox('خريطة رؤية الهلال | Visibility Map','<div id="repMap"></div><p class="rmapnote">تاريخ شمسي متوسط لكل خط طول · النطاق ±80° · شبكة '+S.step+'° · نقطة الموقع بالتوقيت المحدد في التقرير. التخطيط الأبيض عند تفعيله يعني دون المرجع البصري 6.4° (مساءً). الألوان مستوفاة مكانيًا وقد تختلف قرب الحدود عن الحساب المباشر؛ الحكم الرقمي للموقع هو المرجع.</p>','rmap')}${reportBox('تفاصيل الهلال | Parameters',reportTable([[sunName()+' UTC',utcFull(sunEvent(g))],[sunName()+' محلي',localFull(sunEvent(g))],[moonName()+' UTC',utcFull(moonEvent(g))],[moonName()+' محلي',localFull(moonEvent(g))],['المكث (دقيقة)',fx(g.lag,2)],[timeLabel()+' محلي',localFull(g.tb)],['الإضاءة %',fx(g.illum,3)],['ارتفاع القمر °',fx(g.moonAlt,4)],['ارتفاع الشمس °',fx(g.sunAlt,4)],['ARCL °',fx(g.arcl,4)],['ARCV °',fx(g.arcv,4)],['DAZ ° (مطلق)',fx(Math.abs(g.daz),4)],['W ′',fx(g.w,4)],[isDawn()?'نوع التقييم':'V R19 °',isDawn()?'هندسي':fx(g.V,4)],['مؤشر R19 بأي وسيلة',ok&&!isDawn()?(obsLimited(g,'pAny')?'دون المرجع الرصدي':pct(g.pAny)):'—'],['مؤشر R19 للعين المجردة',ok&&!isDawn()?(obsLimited(g,'pEye')?'دون المرجع الرصدي':pct(g.pEye)):'—']])+`<div class="rverdict" style="border-color:${rgb(v.c)}"><b style="color:${rgb(v.c)}">${html(result)}</b>${obsText(g)?`<p>${html(obsText(g))}</p>`:''}</div>`,'rparams')}</div>${reportBox('الخلاصة المهنية | Professional Assessment',`<p>${html(assessment)}</p>${obsLimited(g,'pEye')?`<p>${html(obsText(g))} ${html(OBS.reference)} الاستطالة سطحية عند أفضل وقت. التصوير غير مشمول. القيم الرياضية الخام (غير معايرة في هذا النطاق): pAny = ${(100*g.pAny).toFixed(5)}% · pEye = ${(100*g.pEye).toFixed(5)}%.</p>`:''}<p class="rcaution">نتائج بحثية لا تعتمد لإثبات الرؤية أو إعلان أوائل الأشهر. ${isDawn()?'الارتفاع الموجب لا يثبت الرؤية.':isMorning()?'المعاملات الصباحية غير معايرة رصديًا.':''}</p>`)}<div class="rthree">${reportBox('إعدادات الخريطة | Map Settings',reportTable([['دقة الشبكة',S.step+'°'],['نطاق العرض','±80°'],['الخلفية',layerName()],['النمط',isDawn()?'ارتفاع القمر + بوابات أقرب عقدة':'استيفاء حدود R19']]))}${reportBox('ملاحظات | Scientific Notes',reportTable([['المعيار',isDawn()?'ALBAZ −4° (Geometry)':'Sharjah R19'],['وقت التقييم',methodTitle()],['الأفق','هندسي؛ بلا انكسار'],['التحقق الرصدي','غير مثبت باستقلالية']]))}${reportBox('سبب الحكم | Decision Reason',`<p>${html(ok&&!isDawn()&&MEANS[g.zone]?v.z+' — '+meansFor(g):result+'.')}${Number.isFinite(g.arcv)&&Number.isFinite(g.w)?` ARCV=${fx(g.arcv,3)}° · W=${fx(g.w,4)}′.`:''} ${isDawn()?'هندسي فقط.':isMorning()?'استقراء غير معاير.':g.support===false?'خارج دعم التدريب.':''}</p>`)}</div><footer>أطلس الشارقة الذكي · IQ200 ALFA SCIENTIFIC · الفيزيائي عمر الباز · إصدار 1.9.6 بحثي</footer>`;
  await ready;await layerReady;if(id!==reportJob||!$('repMap'))return;
  $('repMap').innerHTML=gridFits()&&paint()?`<img alt="خريطة الرؤية" src="${exportCanvas($('map')).toDataURL('image/jpeg',.92)}">`:mappable(S.date)?'<button class="repbtn" data-act="repmap">احسب خريطة التقرير</button><p class="rmapnote">الخريطة لم تُحسب بعد.</p>':'<p class="rmapnote">خارج نافذة الهلال المختار؛ لا خريطة لهذه الحالة.</p>';
 };
@@ -1683,7 +1695,7 @@ function savePng3() { if (!needMap()) return; saveData(exportCanvas(globeImage()
 $('png2').onclick = savePng2; $('png3').onclick = savePng3;
 const reportReady = () => !!$('sheet').querySelector('table') || (toast('انتظر اكتمال التقرير'), false);
 /* GeoJSON points. HD grids (0.5°) are exported every 1° (58k points) so the file stays within the Android save limit. */
-function saveGIS(){if(!needMap())return;const q=grid,stride=q.step<1?Math.round(1/q.step):1;const features=q.cells.map((g,k)=>[g,k]).filter(([,k])=>(k%q.nx)%stride===0&&Math.floor(k/q.nx)%stride===0).map(([g,k])=>({type:'Feature',geometry:{type:'Point',coordinates:[-180+(k%q.nx)*q.step,LAT-Math.floor(k/q.nx)*q.step]},properties:{date:q.date,mode:q.mode,method:q.method,engine:q.engine,date_basis:'MEAN_SOLAR',criterion:isDawn()?'ALBAZ_SUN_MINUS4_GEOMETRY':'R19',status:g.status,zone:verdictOf(g).z,arcv_deg:g.arcv??null,w_arcmin:g.w??null,lag_min:g.lag??null,arcl_deg:g.arcl??null,moon_alt_deg:g.moonAlt??null,sun_alt_deg:g.sunAlt??null,p_any:shown(g)&&!isDawn()?g.pAny:null,p_eye:shown(g)&&!isDawn()?g.pEye:null}}));const doc=JSON.stringify({type:'FeatureCollection',name:`Sharjah_R19_${q.mode}_${q.method}_${q.date}`,grid_step_deg:q.step,export_step_deg:q.step*stride,method:q.method,engine:q.engine==='classic'?'MEEUS47_VSOP87':'JPL_DE440',calibration:isDawn()?'GEOMETRIC_ONLY':q.mode==='morning'?'EXPLORATORY_UNVALIDATED_MORNING':'RESEARCH',features});saveData('data:application/geo+json;base64,'+btoa(unescape(encodeURIComponent(doc))),`Sharjah_R19_${q.mode}_${q.method}_${q.date}.geojson`,'application/geo+json');}
+function saveGIS(){if(!needMap())return;const q=grid,stride=q.step<1?Math.round(1/q.step):1;const features=q.cells.map((g,k)=>[g,k]).filter(([,k])=>(k%q.nx)%stride===0&&Math.floor(k/q.nx)%stride===0).map(([g,k])=>({type:'Feature',geometry:{type:'Point',coordinates:[-180+(k%q.nx)*q.step,LAT-Math.floor(k/q.nx)*q.step]},properties:{date:q.date,mode:q.mode,method:q.method,engine:q.engine,date_basis:'MEAN_SOLAR',criterion:isDawn()?'ALBAZ_SUN_MINUS4_GEOMETRY':'R19',status:g.status,zone:verdictOf(g).z,arcv_deg:g.arcv??null,w_arcmin:g.w??null,lag_min:g.lag??null,arcl_deg:g.arcl??null,below_danjon_topo:obsRegime(g,q.mode)==='NOT_APPLICABLE'?null:obsRegime(g,q.mode)==='BELOW_OPTICAL_REFERENCE',obs_regime:obsRegime(g,q.mode),moon_alt_deg:g.moonAlt??null,sun_alt_deg:g.sunAlt??null,p_any:shown(g)&&!isDawn()?g.pAny:null,p_eye:shown(g)&&!isDawn()?g.pEye:null}}));const doc=JSON.stringify({type:'FeatureCollection',name:`Sharjah_R19_${q.mode}_${q.method}_${q.date}`,grid_step_deg:q.step,export_step_deg:q.step*stride,method:q.method,engine:q.engine==='classic'?'MEEUS47_VSOP87':'JPL_DE440',calibration:isDawn()?'GEOMETRIC_ONLY':q.mode==='morning'?'EXPLORATORY_UNVALIDATED_MORNING':'RESEARCH',features});saveData('data:application/geo+json;base64,'+btoa(unescape(encodeURIComponent(doc))),`Sharjah_R19_${q.mode}_${q.method}_${q.date}.geojson`,'application/geo+json');}
 const ACT = {
   png2: savePng2, png3: savePng3, gis:saveGIS, engrun: engRun, engmap: engMap,
   repmap: async () => { const b = $('sheet').querySelector('.repbtn'); if (b) { b.disabled = true; b.textContent = 'جارٍ الحساب…'; } await runMap(); if (S.page === 'report') ACTIONS.report(); },
